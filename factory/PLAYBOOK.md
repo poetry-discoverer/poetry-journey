@@ -170,3 +170,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 104. Grammar bilingual quiz data merged (1,482 entries), Adab only.
 105. Grammar-c2 true/false bilingual fix merged (114 entries), Adab only.
 106. Phrasal verbs bilingual quiz data merged (1,375 entries), Adab only.
+107. Collocations bilingual quiz data merged (988 entries), Adab only.
