@@ -470,10 +470,18 @@ details.accx>summary{display:none!important}
 
 /* design review fixes 1-4 */
 html body header.topbar{position:sticky!important;top:0;z-index:50;border-radius:0 0 var(--r-lg) var(--r-lg)!important}
-html body header.topbar #lvstrip{display:block!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;height:32px;padding:0}
+html body:not(.v5-quiz) header.topbar #lvstrip{display:block!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;height:32px;padding:0}
 html body header.topbar #lvstrip .wrap{height:32px;padding:0 14px!important;margin:0 auto}
 html body main.wrap #lhead.lesson-head{top:var(--tbh,180px)!important;margin-top:0!important}
 html body:has(header.topbar.tb-hide) main.wrap #lhead.lesson-head{top:0!important}
 .sr-box{border-radius:var(--r-lg)!important;box-shadow:0 8px 24px rgba(47,45,69,.12)!important}
 .sr-it{border-radius:14px!important}
 #lhead .lh-att{width:38px;height:38px;padding:0;justify-content:center;font-size:17px}
+
+/* review round 2 */
+html body.v5-quiz header.topbar #lvstrip{display:none!important}
+.swbar{position:fixed!important;left:12px;right:12px;bottom:14px;top:auto!important;z-index:300;height:44px;border-radius:var(--r-pill);box-shadow:var(--sh-2);margin:0!important}
+main.wrap .pl-top .pl-count{display:none!important}
+details.accx.sheet{padding:12px!important;top:calc(var(--tbh,148px) + 76px)!important;border-radius:var(--r-lg)!important;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain}
+details.accx.sheet::-webkit-scrollbar{display:none}
+details.accx.sheet>*{margin-bottom:8px}
