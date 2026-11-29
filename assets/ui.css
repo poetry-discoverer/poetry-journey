@@ -1726,3 +1726,10 @@ html.v9 #wlc{transition:opacity var(--v9-300) var(--v9-ease)!important;transitio
   }
   html.v9 .fade{opacity:1!important;transform:none!important}
 }
+
+/* round 4 */
+html{scroll-padding-top:76px}
+.pl-card{scroll-margin-top:76px}
+html body .navrow .btn.nv-dis{opacity:.45;pointer-events:none}
+html body .navrow{gap:8px!important}
+html body .navrow .btn{flex:1 1 0!important;min-width:0!important}

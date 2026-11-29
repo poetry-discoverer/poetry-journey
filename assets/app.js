@@ -1088,7 +1088,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v10-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui.css?v=1';
+    l.href = B + 'ui.css?v=2';
     document.head.appendChild(l);
   }
 
@@ -1318,7 +1318,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v11-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui.css?v=1';
+    l.href = B + 'ui.css?v=2';
     document.head.appendChild(l);
   }
 
@@ -1468,3 +1468,14 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 })();
 
 ;(function(){ function tbh(){ var h=document.querySelector('header.topbar'); if(h) document.documentElement.style.setProperty('--tbh',h.offsetHeight+'px'); } window.addEventListener('load',tbh); window.addEventListener('resize',tbh); setInterval(tbh,1500); })();
+
+;(function(){ if(!/\/lessons\//.test(location.pathname)) return;
+function fixNav(){ var n=document.querySelector('.navrow'); if(!n||n.getAttribute('data-nv3')) return; n.setAttribute('data-nv3','1');
+  var kids=[].slice.call(n.children); var links=kids.filter(function(x){return x.tagName==='A';});
+  var hasPrev=links.some(function(x){return /قبله/.test(x.textContent);}), hasNext=links.some(function(x){return /بعده/.test(x.textContent);});
+  function dis(t,arrow,first){ var s=document.createElement('a'); s.className='btn ghost nv-dis'; s.setAttribute('aria-disabled','true'); s.tabIndex=-1; s.innerHTML=first?'<span class="em">→</span> '+t:t+' <span class="em">←</span>'; return s; }
+  [].forEach.call(n.querySelectorAll(':scope>span:empty'),function(x){ x.remove(); });
+  if(!hasPrev) n.insertBefore(dis('الدرس اللي قبله',null,true),n.firstChild);
+  if(!hasNext) n.appendChild(dis('الدرس اللي بعده',null,false));
+  [].forEach.call(n.querySelectorAll('a.btn'),function(x){ if(!x.textContent.trim()) x.textContent='كل دروس الكورس'; }); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fixNav); else fixNav(); window.addEventListener('load',fixNav); })();
