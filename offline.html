@@ -42,12 +42,15 @@ async function paint(){
  let c=null;try{c=await caches.open(CN)}catch(e){}
  ids.sort((a,b)=>(q.last&&q.last.id===a?-1:0)-(q.last&&q.last.id===b?-1:0));
  for(const id of ids){
-  const ok=c?!!(await c.match(pageUrl(id))):true;
+  const ok=c?!!(await c.match(pageUrl(id),{ignoreSearch:true})):true;
   const d=document.createElement('div');d.className='node-row fade in';d.style.cursor='default';
   const done=q.done&&q.done[id];
   d.innerHTML='<a class="node'+(done?' done':'')+'" href="lessons/'+id+'.html"><span class="em">'+(done?'✅':'📥')+'</span></a><div class="node-label">'+(TT[id]||id)+'<small>'+fmt(off[id])+(ok?' · جاهز للأوفلاين':' · الملفات ناقصة، حمّله تاني من الدرس')+'</small></div>';
   const b=document.createElement('button');b.className='pdf-link';b.textContent='🗑️';b.title='احذف';b.style.cssText='cursor:pointer;font-family:inherit;font-size:1.3rem;padding:10px 14px';
   b.onclick=async()=>{if(!confirm('تحذف الدرس ده من الدروس المتحملة؟'))return;const cc=await caches.open(CN);for(const u of urls(id))await cc.delete(u);const s=state();delete s.off[id];save(s);paint()};
+  if(!ok&&c){const rp=document.createElement('button');rp.className='pdf-link';rp.textContent='🔄 كمّل التحميل';rp.style.cssText='cursor:pointer;font-family:inherit;padding:10px 14px';
+   rp.onclick=async()=>{rp.disabled=true;let i=0,tot=0;const L=urls(id);try{for(const u of L){const r=await fetch(u,{cache:'reload'});if(!r.ok)throw new Error(u);tot+=(await r.clone().blob()).size;await c.put(u,r);i++;rp.textContent='⏳ '+i+' / '+L.length}const s=state();s.off=s.off||{};s.off[id]=tot;save(s);paint()}catch(e){rp.disabled=false;rp.textContent='⚠️ جرّب تاني وإنت على النت'}};
+   d.appendChild(rp)}
   d.appendChild(b);
   d.addEventListener('click',e=>{if(e.target.closest('button'))return;location.href='lessons/'+id+'.html'});d.style.cursor='pointer';
   L.appendChild(d);

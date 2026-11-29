@@ -516,3 +516,16 @@ main.wrap .pl-top{display:none!important}
 #lhead .lh-mute{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.24)!important;color:#fff;font-size:17px;padding:0;display:grid;place-items:center;box-shadow:none!important;position:static!important;margin:0!important}
 details.accx.sheet{box-shadow:0 8px 24px rgba(47,45,69,.12)!important;border-radius:var(--r-lg)!important}
 body:has(details.accx.sheet)::after{content:'';position:fixed;inset:0;background:rgba(47,45,69,.28);z-index:44}
+
+/* downloads/home header polish */
+html body header.topbar+main.wrap>.lesson-head:not(#lhead):first-child{margin-top:-18px!important;padding-top:44px!important;border-radius:0 0 var(--r-lg) var(--r-lg)!important}
+html body #lvstrip .lvb .em,html body #lvstrip .lvb svg.i10{display:inline-flex!important;width:16px!important;height:16px!important;vertical-align:middle}
+html body #lvstrip .lvb{display:inline-flex!important;align-items:center;gap:5px;min-width:56px;justify-content:center}
+html body:not(.v5-quiz) header.topbar #lvstrip{height:auto!important;padding:6px 0 10px!important}
+html body:not(.v5-quiz) header.topbar #lvstrip .wrap{height:32px!important}
+
+/* lesson end links: always visible text, clear of the fixed bar */
+html body .navrow .btn,html body .navrow a.btn.ghost{color:#3b3470!important;-webkit-text-fill-color:#3b3470!important;opacity:1!important;visibility:visible!important;font-size:14px!important;font-weight:700;min-height:48px;display:flex!important;align-items:center;justify-content:center;gap:6px;white-space:normal!important;text-align:center;line-height:1.3;padding:8px 10px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:var(--r-md)!important}
+html body .navrow .btn .em{color:inherit!important;-webkit-text-fill-color:inherit!important}
+html body.v5-quiz main.wrap{padding-bottom:104px}
+html body.v5-quiz footer,html body.v5-quiz .foot{padding-bottom:96px}
