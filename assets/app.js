@@ -670,3 +670,76 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/*ui-v6*/
+/* ============================================================
+   آداب الإنجليزية — UI v6 behaviour (2026-11-29)
+   1. loads ui-v6.css last
+   2. checks splash-mark.png exists (falls back to the old tile)
+   3. keeps the splash short: closes itself after 9s unless tapped
+      (the app's own 45s timer stays as a last resort)
+   Load with one line after ui-v5.js:
+     <script src="assets/ui-v6.js" defer></script>
+   ============================================================ */
+(function () {
+  'use strict';
+  var KEEP_MS = 9000;
+
+  function base() {
+    try {
+      var s = [].slice.call(document.scripts).filter(function (x) { return /assets\/ui-v[0-9]\.js/.test(x.src) || /assets\/app\.js/.test(x.src); })[0];
+      if (s && s.src) return s.src.replace(/ui-v[0-9]\.js.*$/, '').replace(/app\.js.*$/, '');
+    } catch (e) {}
+    return 'assets/';
+  }
+  var B = base();
+
+  function css() {
+    if (document.getElementById('ui-v6-css')) return;
+    var l = document.createElement('link');
+    l.id = 'ui-v6-css';
+    l.rel = 'stylesheet';
+    l.href = B + 'ui-v6.css?v=6';
+    document.head.appendChild(l);
+  }
+
+  /* app.js builds the splash on load, so wait for it */
+  function onSplash(fn) {
+    var tries = 0;
+    (function look() {
+      var w = document.getElementById('wlc');
+      if (w) { fn(w); return; }
+      if (++tries > 60) return;
+      setTimeout(look, 100);
+    })();
+  }
+
+  function checkMark(w) {
+    var img = new Image();
+    img.onerror = function () { w.classList.add('v6-no-mark'); };
+    img.src = B + 'splash-mark.png?v=6';
+  }
+
+  function keepShort(w) {
+    var t0 = Date.now();
+    (function watch() {
+      if (!document.body.contains(w)) return;
+      if (Date.now() - t0 > KEEP_MS) {
+        var btn = w.querySelector('button');
+        if (btn) btn.click(); else w.click();
+        return;
+      }
+      setTimeout(watch, 400);
+    })();
+  }
+
+  function boot() {
+    try { css(); } catch (e) {}
+    onSplash(function (w) {
+      try { checkMark(w); } catch (e) {}
+      try { keepShort(w); } catch (e) {}
+    });
+  }
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

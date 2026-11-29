@@ -1,0 +1,102 @@
+/* ============================================================
+   آداب الإنجليزية — UI v6  ·  welcome splash redesign (2026-11-29)
+   The splash should look like the site it opens: lavender/indigo,
+   Playfair italic for the English lines, Thmanyah Sans for the Arabic,
+   and the book+feather mark on its own, no square tile behind it.
+   Loaded last (after ui-v4 / ui-v5). Nothing else on the site changes.
+   ============================================================ */
+
+#wlc{
+  /* starts on the same lavender as the installed-app launch screen,
+     so launch screen -> splash is one continuous colour */
+  background:linear-gradient(180deg,#efeafb 0%,#f4f0fd 46%,#e6ddf9 100%)!important;
+  color:#2f2d45!important;
+  perspective:none!important;
+  padding:24px!important;
+}
+/* the old dark-blue stage: rays, gold conic glow, confetti canvas */
+#wlc .rays,#wlc canvas,#wlc .glow,#wlc .glow2{display:none!important}
+
+#wlc .wb{max-width:400px!important;transform:none!important}
+
+/* the mark on its own — no rounded-square tile, no 3D layer stack */
+#wlc .star{
+  position:relative!important;
+  width:132px!important;height:132px!important;
+  margin:0 auto 20px!important;
+  background:url(splash-mark.png) center/contain no-repeat;
+  transform:none!important;
+  animation:v6float 4s ease-in-out infinite!important;
+  filter:drop-shadow(0 10px 16px rgba(59,47,143,.42)) drop-shadow(0 2px 4px rgba(59,47,143,.30));
+}
+#wlc .star::before{
+  content:"";position:absolute;inset:-40px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle at 50% 48%,rgba(96,79,199,.52) 0%,rgba(96,79,199,.44) 22%,rgba(110,92,210,.28) 40%,rgba(120,102,216,.12) 58%,rgba(124,104,220,0) 76%);
+}
+#wlc .star img,#wlc .star .flare,#wlc .star .ring{display:none!important}
+/* if splash-mark.png is missing, fall back to the original tile so the
+   screen is never empty (ui-v6.js adds this class on image error) */
+#wlc.v6-no-mark .star{background:none!important;filter:none!important}
+#wlc.v6-no-mark .star img:last-of-type{display:block!important;width:132px!important;height:132px!important;border-radius:30px!important;filter:none!important}
+
+/* Arabic headline: site indigo, site font, no gold bevel */
+#wlc h2,#wlc p,#wlc .wen{opacity:1!important}
+#wlc h2{
+  font-family:'Thmanyah Sans','Nunito',system-ui,sans-serif!important;
+  font-size:1.5rem!important;font-weight:900!important;line-height:1.5!important;
+  margin:0 0 8px!important;padding:0!important;
+  text-shadow:none!important;transform:none!important;
+  background:linear-gradient(180deg,#5b4bc4,#3b2f8f)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+/* the English lines: Playfair italic, like the header */
+#wlc .wen{
+  font-family:'PlayfairHL','Playfair Display',Georgia,serif!important;
+  font-style:italic!important;font-weight:700!important;
+  font-size:1rem!important;line-height:1.5!important;
+  color:#7a76a0!important;
+  text-shadow:none!important;transform:none!important;
+  margin:0 0 16px!important;direction:ltr!important;
+}
+/* the Arabic body lines */
+#wlc p{
+  font-family:'Thmanyah Sans','Nunito',system-ui,sans-serif!important;
+  font-size:1.06rem!important;font-weight:800!important;line-height:1.6!important;
+  color:#2f2d45!important;
+  text-shadow:none!important;transform:none!important;
+  margin:0 0 3px!important;
+}
+/* button: the site's indigo, not gold */
+#wlc button{
+  margin-top:22px!important;
+  border:0!important;border-radius:16px!important;
+  background:linear-gradient(180deg,#6a5ad6,#5b4bc4)!important;
+  color:#fff!important;
+  font-family:'Thmanyah Sans','Nunito',system-ui,sans-serif!important;
+  font-weight:900!important;font-size:1rem!important;
+  padding:14px 32px!important;
+  box-shadow:0 4px 0 #4b3dae,0 12px 24px rgba(59,47,143,.20)!important;
+  animation:none!important;transform:none!important;
+  opacity:1!important;
+}
+#wlc button:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #4b3dae!important}
+/* skip hint */
+#wlc .sk{
+  color:#8a86a0!important;
+  font-family:'Thmanyah Sans','Nunito',system-ui,sans-serif!important;
+  font-size:.72rem!important;opacity:.95!important;bottom:18px!important;
+}
+
+@keyframes v6float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+@media (max-height:620px){
+  #wlc .star{width:104px!important;height:104px!important;margin-bottom:12px!important}
+  #wlc h2{font-size:1.25rem!important}
+  #wlc p{font-size:.98rem!important}
+  #wlc .wen{font-size:.9rem!important;margin-bottom:10px!important}
+  #wlc button{margin-top:14px!important;padding:12px 26px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  #wlc .star{animation:none!important}
+}
