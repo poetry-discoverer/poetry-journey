@@ -166,3 +166,9 @@ body{font-size:16px}
 .pl-top .pl-bar.pl-stepper{overflow:visible!important}
 /* v5 fix 2: the four header controls share one size */
 header.topbar .stats>.pill,header.topbar .stats>button.pill,header.topbar #zbtn,header.topbar #sfxp{height:40px!important;min-height:40px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+
+/* home track cards: Arabic title on the right, English name on the left */
+.card h2.ct{display:flex!important;align-items:baseline;justify-content:space-between;gap:10px;width:100%}
+.card h2.ct .ct-ar{flex:1 1 auto;min-width:0}
+.card h2.ct .ct-en{flex:0 0 auto;font-family:'Nunito',system-ui,sans-serif;font-size:.78rem;font-weight:800;color:#8a85a8;white-space:nowrap;text-align:left}
+.card>span:nth-child(2){flex:1 1 auto;min-width:0}
