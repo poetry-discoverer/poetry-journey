@@ -1766,3 +1766,10 @@ html body .navrow{gap:6px!important}
 html body .navrow .btn,html body .navrow a.btn.ghost{white-space:nowrap!important;font-size:12.5px!important;padding:0 4px!important;min-height:48px;gap:3px!important;letter-spacing:0;overflow:hidden;text-overflow:clip}
 html body .navrow .btn .em{font-size:12px!important}
 @media(max-width:374px){html body .navrow .btn,html body .navrow a.btn.ghost{font-size:11.5px!important;padding:0 2px!important}}
+
+/* persistent play-full-lesson button between band and rail */
+#lhlisten{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px);max-width:520px;height:40px;margin:8px auto 0;border-radius:12px;border:2px solid #cfc8f3;background:#f1eefc;color:#44379c;font:800 14px/1 inherit;font-family:inherit}
+#lhlisten.on{background:#fff4e5;border-color:#f0c27a;color:#8a4b00}
+#lhlisten span{font-size:13px}
+.pl-listen{display:none!important}
+#lhlisten{color:#3b3470!important;-webkit-text-fill-color:#3b3470!important;font-size:14px!important;font-weight:800!important}#lhlisten.on{color:#8a4b00!important;-webkit-text-fill-color:#8a4b00!important}
