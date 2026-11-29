@@ -169,3 +169,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 103. Verbs 41-50 audio wired (530 clips, 53 per lesson) with wire_audio.py.
 104. Grammar bilingual quiz data merged (1,482 entries), Adab only.
 105. Grammar-c2 true/false bilingual fix merged (114 entries), Adab only.
+106. Phrasal verbs bilingual quiz data merged (1,375 entries), Adab only.
