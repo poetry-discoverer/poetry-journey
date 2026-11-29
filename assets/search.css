@@ -14,3 +14,5 @@
 .sr-rel{border-right:4px solid #a98bf0}
 .sr-empty{text-align:center;color:#777;padding:14px;font-size:17px}
 .sr-m{color:#333!important}
+
+.sr-hid{display:none}.sr-all .sr-hid{display:block}.sr-more{display:block;width:100%;margin:10px 0 4px;padding:14px;border:0;border-radius:14px;background:#6a5ad6;color:#fff;font:700 1.05rem inherit;font-family:inherit;cursor:pointer}
