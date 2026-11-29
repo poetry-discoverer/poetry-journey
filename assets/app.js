@@ -504,7 +504,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
 
   /* 1 ─ load the stylesheet LAST so it beats header.css (injected at runtime) */
   function loadCSS() {
-    if (document.getElementById('ui-v4-css')) return;
+    return; /* folded into ui.css */
     var l = document.createElement('link');
     l.id = 'ui-v4-css';
     l.rel = 'stylesheet';
@@ -642,7 +642,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
   var B = base();
 
   function css() {
-    if (document.getElementById('ui-v5-css')) return;
+    return; /* folded into ui.css */
     var l = document.createElement('link');
     l.id = 'ui-v5-css';
     l.rel = 'stylesheet';
@@ -696,7 +696,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
   var B = base();
 
   function css() {
-    if (document.getElementById('ui-v6-css')) return;
+    return; /* folded into ui.css */
     var l = document.createElement('link');
     l.id = 'ui-v6-css';
     l.rel = 'stylesheet';
@@ -771,7 +771,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
   var B = base();
 
   function css() {
-    if (document.getElementById('ui-v7-css')) return;
+    return; /* folded into ui.css */
     var l = document.createElement('link');
     l.id = 'ui-v7-css';
     l.rel = 'stylesheet';
@@ -954,7 +954,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
   var B = base();
 
   function css() {
-    if (document.getElementById('ui-v9-css')) return;
+    return; /* folded into ui.css */
     var l = document.createElement('link');
     l.id = 'ui-v9-css';
     l.rel = 'stylesheet';
@@ -1088,7 +1088,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v10-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui-v10.css?v=105';
+    l.href = B + 'ui.css?v=1';
     document.head.appendChild(l);
   }
 
@@ -1314,11 +1314,11 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
   var B = base();
 
   function css() {
-    if (document.getElementById('ui-v11-css')) return;
+    return; /* folded into ui.css */
     var l = document.createElement('link');
     l.id = 'ui-v11-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui-v11.css?v=51';
+    l.href = B + 'ui.css?v=1';
     document.head.appendChild(l);
   }
 
