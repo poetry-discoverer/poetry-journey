@@ -56,7 +56,7 @@ function burst(el){ if(RM||!el) return; const r=el.getBoundingClientRect(); cons
 function xp(n,label){ const s=st(); s.xp+=n; gained+=n; sv(s); sfx('xp'); const d=document.createElement('div'); d.className='pl-xp'; d.textContent='+'+n+(label?' '+label:''); document.body.appendChild(d); setTimeout(()=>d.remove(),1150); }
 function once(k,n,label){ const s=st(); if(s.sx[k]) return; s.sx[k]=1; sv(s); xp(n,label); }
 // ---- sound: shared <audio> element (unlocked by the first tap) + WebAudio sfx
-const A=new Audio(); A.preload='auto'; const PRE={};
+const A=new Audio(); A.preload='none'; const PRE={};
 let unlocked=false, speed=1;
 let listen=false, listenI=-1; // listen mode: learn cards play one after another, no questions
 function listenFind(from){ for(let j=from;j<S.length;j++){ if(S[j].t==='learn') return j; } return -1; }
@@ -152,7 +152,7 @@ function autoTab(card){ try{ if(!card||card._man||!card._apply||!LM||A._id!==car
 function langSeek(card,l){ try{ const id=card._aid; const e=LM&&LM[id]; if(!e) return; if(e[1]==null) return; const t=(l===e[0])?0:e[1]; unlocked=true; seekTo(card,id,t); }catch(x){} }
 function wireAudio(card,id){
   const b=card.querySelector('.pl-play'); if(!b) return; const card0=card; card._aid=id;
-  try{ const pd=PRE[id]||(PRE[id]=new Audio()); pd.__nc=1; pd.preload='auto'; if(!pd.src) pd.src=clipUrl(id); const mf=()=>{ if(isFinite(pd.duration)&&pd.duration>0){ card._dur=pd.duration; uiTime(card); } }; if(pd.readyState>=1) mf(); pd.addEventListener('loadedmetadata',mf); pd.onloadedmetadata_=null; void 0; pd.__x=()=>{ if(isFinite(pd.duration)){ card._dur=pd.duration; uiTime(card); } }; }catch(e){}
+  /* no preload: clips load only after the first press */
   card.querySelectorAll('.pl-skip').forEach(k=>{ k.onclick=()=>{ unlocked=true; const base=(A._id===id)?A.currentTime:0; seekTo(card,id,base+(+k.dataset.d)); }; });
   const arb=card.querySelector('.pl-ar'); const tg=arTarget(card);
   if(arb){ if(!tg) arb.style.display='none'; else arb.onclick=()=>{ const tb=card.querySelector('.pl-tab[data-l="ar"]'); if(tb) tb.click(); const tx=card.querySelector('.pl-tabs')||tg; tx.scrollIntoView({behavior:'smooth',block:'center'}); tg.classList.add('pl-flash'); setTimeout(()=>tg.classList.remove('pl-flash'),1600); }; }
@@ -163,8 +163,7 @@ function wireAudio(card,id){
     tr.onkeydown=ev=>{ if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){ const base=(A._id===id)?A.currentTime:0; seekTo(card,id,base+(ev.key==='ArrowRight'?5:-5)); ev.preventDefault(); } }; }
   card.querySelectorAll('.pl-spd').forEach(sp=>{ sp.onclick=()=>{ speed=+sp.dataset.s; A.playbackRate=speed; card.querySelectorAll('.pl-spd').forEach(x=>x.classList.toggle('on',+x.dataset.s===speed)); }; });
   b.onclick=()=>{ unlocked=true; ac(); if((!A.paused&&!A.ended&&A._id===id)||cur){ stopWA(); A.pause(); if(card0) card0.classList.remove('playing'); b.textContent='▶'; } else { const s0=st(); if(s0.mute){ s0.mute=false; save(s0); } playClip(id,card); } };
-  // preload next clips (warm the cache)
-  let n=0; for(let j=idx+1;j<S.length&&n<2;j++){ if(hasClip(S[j].a)){ if(!/^data:/.test(M.audio[S[j].a])){ const q=S[j].a; if(!PRE[q]){ const p=new Audio(); p.preload='auto'; p.src=clipUrl(q); PRE[q]=p; } } else clipUrl(S[j].a); n++; } }
+
 }
 function esc(t){ return t; }
 

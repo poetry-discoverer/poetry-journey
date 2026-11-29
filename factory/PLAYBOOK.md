@@ -197,3 +197,13 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 133. PDF batches (Omar via PDF agent): grammar-c2 lessons 41-46 summary-ar/en + mindmaps 41-49 replaced and rows rebuilt (c2_btn.py); course PDFs replaced on same URLs: course-grammar-c2 (L01-L49 combined, 541 pp), course-comp (combined 22 lessons, 268 pp), course-summaries-ar/en-grammar-c2 (49 lessons); new: course-grammar-c2-en.pdf (291 pp, row in extras-grammar-c2), course-summaries-ar/en-psycholinguistics (rows in extras-psycholinguistics), comp full set + 6 groups EN/combined/summaries in pdf/extra/comp-*-L1-L22 and L1-L4..L21-L22 (rows on top of extras-comp, old rows kept). Novel title unified to «ألف شمس مشرقة» (comp-01, deep-comp.js).
 134. ui-v10 polish (Omar via Main): flat line icons replacing emoji, quieter entrance, flat surfaces, search field, header pills, type/spacing. Installed like v9: ui-v10.js appended inside assets/app.js after /*ui-v10*/ (no per-page tag needed), assets/ui-v10.css loaded by it. Rollback: restore factory/app.js.pre-v10 (v9 state) and drop ui-v10.css.
 - 29 Nov: welcome splash removed on all 3 sites (app.js 'welcome-splash' block now returns early; backups bak/*-app.js.pre-nosplash).
+
+## Session 2026-11-29 (Omar via Main)
+- Audio: clip button shows a loading state until 'playing'; duration shows --:-- until metadata; preloaded clips are kept in a PRE map; global rule in the play() hook pauses any other voice audio (all 3 sites). Backups: /tmp/bak/player.js.pre-load, app.js.pre-single.
+- ملحقات: one collapsed details.accx placed after #lhead (not inside the purple band); compact head and hidden tags while collapsed (body.atc-on); count chip; "الصوت قريبًا" chip; open state in localStorage atcOpen (all 3 sites).
+- Lesson parts: lessons over 48 cards split at section boundaries (~40 cards, min 12); ?part=N; part-local counter and stepper; part-end card; progress keys steps[LID] (global), np, pd, pp. Backup: /tmp/bak/player.js.pre-parts.
+- Multi-select cards: .ms class, ms-chip, 54px padding-inline-start.
+- Adab home: level bar has no ring, is flush with the header (header radius 0 when #lvstrip follows).
+- Quiz patch rule: apply a reviewer patch only if the correct-answer index is unchanged and the correct option text overlaps the live one (old_o is not reliable). Scripts: /tmp/apply_gen.py, apply_gen3.py, apply_gen4.py.
+- Phrasal: removed the "الندرة | المجال" line from card 2 (phrasal-38..42, l2-01..20); phrasal-37 tag fixed.
+- ilq in-lesson questions inserted into skills-01..11 (flag ilq:1); step indexes shifted.
