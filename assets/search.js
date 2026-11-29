@@ -12,8 +12,9 @@ add('search-meta.js',function(){var K=window.SEARCH_KEYS||[],SK=scopeK(),need=(S
 need.forEach(function(k){add('search-index-'+k+'.js',function(){if(--left===0&&!bad){var d={L:[],G:[]};need.forEach(function(x){var sh=window.SEARCH_SHARDS[x];if(sh){d.L=d.L.concat(sh.L);d.G=d.G.concat(sh.G)}});DATA=prep(d);cb()}},function(){bad=true;fail()})})},
 function(){add('search-index.js',function(){DATA=prep(window.SEARCH_INDEX);cb()},fail)})}
 function toks(q){return norm(q).split(/[^a-z0-9\u0600-\u06ff]+/).filter(function(w){return w.length>1}).map(function(w){return w.length>3&&w.indexOf('ال')===0?w.slice(2):w})}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function snip(l,ts){var b=l.b,nb=l.nb,p=-1;for(var i=0;i<ts.length&&p<0;i++)p=nb.indexOf(ts[i]);if(p<0)return '';var a=Math.max(0,p-40);return (a?'… ':'')+esc(b.substr(a,110))+' …'}
+function esc(s){return String(s).replace(/<[^>]*>/g,'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bdi(t){return String(t).split(/([A-Za-z0-9][A-Za-z0-9'’\-\.,\s]*[A-Za-z0-9]|[A-Za-z0-9])/).map(function(x,i){return i%2?'<bdi dir="ltr">'+esc(x)+'</bdi>':esc(x)}).join('')}
+function snip(l,ts){var b=l.b,nb=l.nb,p=-1;for(var i=0;i<ts.length&&p<0;i++)p=nb.indexOf(ts[i]);if(p<0)return '';var a=Math.max(0,p-40);return (a?'… ':'')+bdi(String(b).replace(/<[^>]*>/g,'').substr(a,110))+' …'}
 function scopeK(){var f=location.pathname.split('/').pop()||'index.html',m=f.match(/^track-(.+)\.html$/);if(m)return m[1]==='mythology'?'myth':m[1];if(/^modules?-tefl/.test(f))return 'tefl';if(/\/lessons\//.test(location.pathname)){var id=f.replace('.html','');if(!DATA)return id.split('-')[0];var l=DATA.L.filter(function(x){return x.id===id})[0];return l?l.k:null}return null}
 function find(q){var ts=toks(q);if(!ts.length)return null;var out=[];var SK=scopeK();
 DATA.L.forEach(function(l){if(SK&&l.k!==SK)return;var sc=0,hit=0;ts.forEach(function(t){var h=0;if(l.nt.indexOf(t)>-1){h+=10}if(l.nh.indexOf(t)>-1){h+=5}var bi=l.nb.indexOf(t);if(bi>-1){h+=2+(l.nb.indexOf(t,bi+1)>-1?1:0)}if(h)hit++;sc+=h});if(hit===ts.length)out.push({l:l,s:sc});else if(hit&&ts.length>1&&!out.length)out.push({l:l,s:sc*0.3})});
