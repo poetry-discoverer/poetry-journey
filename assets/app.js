@@ -896,3 +896,109 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/*ui-v9*/
+/* ============================================================
+   آداب الإنجليزية — UI v9 behaviour (2026-11-29)
+   1. loads ui-v9.css last (v8 is superseded)
+   2. runs the entrance: fade + 8px rise, staggered 40ms, capped at 180ms
+   3. flattens any leftover shelf shadow the older sheets force with ids
+   Load with one line after ui-v7.js (and instead of ui-v8.js):
+     <script src="assets/ui-v9.js" defer></script>
+   ============================================================ */
+(function () {
+  'use strict';
+
+  function base() {
+    try {
+      var s = [].slice.call(document.scripts).filter(function (x) { return /assets\/(ui-v[0-9]|app)\.js/.test(x.src); })[0];
+      if (s && s.src) return s.src.replace(/ui-v[0-9]\.js.*$/, '').replace(/app\.js.*$/, '');
+    } catch (e) {}
+    return 'assets/';
+  }
+  var B = base();
+
+  function css() {
+    if (document.getElementById('ui-v9-css')) return;
+    var l = document.createElement('link');
+    l.id = 'ui-v9-css';
+    l.rel = 'stylesheet';
+    l.href = B + 'ui-v9.css?v=9';
+    document.head.appendChild(l);
+  }
+
+  /* shelf shadows: the older sheets set them with ids and !important, so
+     an inline !important is the only thing that wins. Inset shadows are
+     left alone — some blocks paint their fill with one. */
+  function flatten() {
+    var all = document.querySelectorAll('body *');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], cs;
+      try { cs = getComputedStyle(el); } catch (e) { continue; }
+      if (cs.boxShadow && cs.boxShadow !== 'none' && !/inset/i.test(cs.boxShadow)) {
+        el.style.setProperty('box-shadow', 'none', 'important');
+      }
+      if (cs.textShadow && cs.textShadow !== 'none') el.style.setProperty('text-shadow', 'none', 'important');
+      if (cs.animationName && cs.animationName !== 'none') el.style.setProperty('animation', 'none', 'important');
+    }
+  }
+
+  function reduce() {
+    try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+
+  /* the entrance: hide, then reveal next frame with a small stagger */
+  function entrance() {
+    var els = [].slice.call(document.querySelectorAll('.fade'));
+    if (!els.length) return;
+    if (reduce()) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    document.documentElement.classList.add('v9');
+    els.forEach(function (el, i) {
+      el.classList.remove('in');
+      el.style.setProperty('--v9-d', Math.min(i * 40, 180) + 'ms');
+    });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        els.forEach(function (el) { el.classList.add('in'); });
+      });
+    });
+  }
+
+  /* the splash: gentle fade in, and no float on the mark */
+  function splash() {
+    var w = document.getElementById('wlc');
+    if (!w) return;
+    if (!reduce()) {
+      w.style.opacity = '0';
+      requestAnimationFrame(function () { w.style.opacity = '1'; });
+    }
+    [].forEach.call(w.querySelectorAll('.star,img,.flare,.ring'), function (el) {
+      el.style.animation = 'none';
+    });
+  }
+
+  function boot() {
+    try { css(); } catch (e) {}
+    try { flatten(); } catch (e) {}
+    try { entrance(); } catch (e) {}
+    try { splash(); } catch (e) {}
+    [200, 700, 1600, 3000].forEach(function (t) {
+      setTimeout(function () {
+        try { flatten(); } catch (e) {}
+      }, t);
+    });
+    /* late .fade blocks (player builds its card after load) */
+    setTimeout(function () {
+      [].forEach.call(document.querySelectorAll('.fade:not(.in)'), function (el) {
+        el.style.setProperty('--v9-d', '0ms');
+        el.classList.add('in');
+      });
+    }, 1200);
+  }
+
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
