@@ -18,3 +18,4 @@ header.topbar,.topbar{background:linear-gradient(180deg,#5a49c9,#6a5ad6)!importa
 .topbar .logo .hl-i{border-radius:0!important;box-shadow:none!important;border:0!important;background:none!important;filter:drop-shadow(0 3px 8px rgba(30,20,90,.35))}
 .topbar .logo .hl-t{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-shadow:0 1px 6px rgba(30,20,90,.35)}
 .topbar .sr-wrap,.topbar .stats{background:transparent!important}
+.topbar .stats{overflow:visible!important;padding:2px 0 4px!important}
