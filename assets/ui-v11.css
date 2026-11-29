@@ -507,3 +507,12 @@ html body main.wrap #lhead h1{text-align:start!important}
 main.wrap .pl-nav .pl-back{margin:0!important;position:static!important;top:auto!important;transform:none!important}
 html body main.wrap #lhead h1{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14px!important;line-height:1.3!important;unicode-bidi:plaintext;overflow:hidden}
 .pl-top:not(:has(.pl-bar:not(.pl-stepper))){min-height:0}
+
+/* review round 3 */
+.pl-rail{direction:rtl}
+html body main.wrap #lhead.lesson-head{top:0!important;grid-template-columns:1fr auto auto auto!important}
+html body:has(header.topbar.tb-hide) main.wrap #lhead.lesson-head{top:0!important}
+main.wrap .pl-top{display:none!important}
+#lhead .lh-mute{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.24)!important;color:#fff;font-size:17px;padding:0;display:grid;place-items:center;box-shadow:none!important;position:static!important;margin:0!important}
+details.accx.sheet{box-shadow:0 8px 24px rgba(47,45,69,.12)!important;border-radius:var(--r-lg)!important}
+body:has(details.accx.sheet)::after{content:'';position:fixed;inset:0;background:rgba(47,45,69,.28);z-index:44}

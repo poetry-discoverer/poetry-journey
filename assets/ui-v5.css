@@ -88,7 +88,7 @@
 /* while a quiz is on screen: keep the big header, but let it scroll away
    so the question gets the full viewport (ui-v5.js adds body.v5-quiz) */
 body.v5-quiz .lvstrip{display:none!important}
-body.v5-quiz header.topbar{position:sticky!important;top:0;z-index:50}
+body.v5-quiz header.topbar{position:static!important}
 body.v5-quiz .pl-card{padding:14px!important}
 
 /* ------------------------------------------------------------
