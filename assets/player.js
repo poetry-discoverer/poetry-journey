@@ -43,7 +43,7 @@ let unlocked=false, speed=1;
 let listen=false, listenI=-1; // listen mode: learn cards play one after another, no questions
 function listenFind(from){ for(let j=from;j<S.length;j++){ if(S[j].t==='learn') return j; } return -1; }
 function listenAdv(){ if(!listen||idx!==listenI) return; const i=listenI; setTimeout(()=>{ if(listen&&idx===i) listenNext(); },500); }
-function listenNext(){ const j=listenFind(idx+1); if(j<0){ listen=false; idx=S.length-1; } else idx=j; render(); try{ window.scrollTo({top:0}); }catch(e){} }
+function listenNext(){ const j=listenFind(idx+1); if(j<0){ listen=false; idx=S.length-1; } else idx=j; render(); const sc=()=>{ try{ const t=document.getElementById('plc'); if(t) window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-90)}); }catch(e){} }; sc(); requestAnimationFrame(sc); setTimeout(sc,150); }
 function soundOn(){ return st().mute!==true; }
 function stopAudio(){ A.onplay=A.onpause=A.onended=A.ontimeupdate=A.onerror=null; stopWA(); try{A.pause()}catch(e){} document.querySelectorAll('.pl-card.playing').forEach(c=>c.classList.remove('playing')); }
 let ctx=null;

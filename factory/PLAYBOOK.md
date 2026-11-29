@@ -191,3 +191,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 126. Abbreviation audio wired: 564 clips, 100% of learn cards in all 27 lessons (Achird). The zips arrived with the first letters of some filenames cut off (bbr-/br-); recovered by regex on NN-KKK.
 127. Lesson MP3 row (Omar 10:28, Adab first, then all 3 sites on his word): "معاينة" button on the "حمّل تسجيل الدرس كامل" row opens an inline custom audio player under the row (play/pause, -10/+10, seek bar, time, speed 0.75-2x); purple download stays. Code: app.js makePreview (mp3-link) + .pv-audio in ui-v7.css (v=73).
 128. Speed rows (Omar 10:31, all 3 sites): added 1.5x -> 0.5, 0.8, 1, 1.5, 2 in every player (player.js) and in the full-lesson MP3 preview player.
+129. Listen mode scroll (Omar 10:36): on each card transition the page scrolls to the card area (#plc, -90px) like next/prev, not to page top (player.js listenNext, Adab only).
