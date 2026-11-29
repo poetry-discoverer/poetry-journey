@@ -22,7 +22,7 @@ for f in glob.glob(R+'/lessons/*.html'):
         n=len(x['opts']) if x['t']=='mc' else 2
         if not ok(v,n): st['skip']+=1; continue
         q0=x.get('q0',x['q']); o0=x.get('o0',x.get('opts'))
-        x['q0']=q0; x['q']=qh(v['qen'],q0)
+        x['q0']=q0; x['q']=qh(v['qen'],v.get('qar') or q0)
         if x['t']=='mc': x['o0']=o0; x['opts']=[oh(a,b) for a,b in zip(v['oen'],v['oar'])]
         else: x['tfo']=[oh(v['oen'][0],v['oar'][0]),oh(v['oen'][1],v['oar'][1])]
         st['steps']+=1; ch=True
@@ -34,7 +34,7 @@ for b in B:
     if not v or 'qen' not in v: continue
     if not ok(v,len(b['o'])): st['skip']+=1; continue
     q0=b.get('q0',b['q']); o0=b.get('o0',b['o']); b['q0']=q0; b['o0']=o0
-    b['q']=qh(v['qen'],q0); b['o']=[oh(a,c) for a,c in zip(v['oen'],v['oar'])]; st['bank']+=1; ch=True
+    b['q']=qh(v['qen'],v.get('qar') or q0); b['o']=[oh(a,c) for a,c in zip(v['oen'],v['oar'])]; st['bank']+=1; ch=True
 if ch: open(p,'w',encoding='utf-8').write('window.BANK='+json.dumps(B,ensure_ascii=False)+';\n')
 # --- exams (oar only)
 p=R+'/assets/exams.js'; s=open(p,encoding='utf-8').read(); E=json.loads(s[s.index('['):s.rindex(']')+1]); ch=False
@@ -42,6 +42,10 @@ for e in E:
     for it in e.get('items',[]):
         v=J.get(it['id'])
         if not v or 'oar' not in v or 'o' not in it: continue
+        if 'qen' in v and 'oen' in v:
+            if len(v['oar'])!=len(it['o']) or len(v['oen'])!=len(it['o']): st['skip']+=1; continue
+            it['q0']=it.get('q0',it['q']); it['o0']=it.get('o0',it['o'])
+            it['q']=qh(v['qen'],v.get('qar') or it['q0']); it['o']=[oh(a,c) for a,c in zip(v['oen'],v['oar'])]; st['exam']+=1; ch=True; continue
         if len(v['oar'])!=len(it['o']): st['skip']+=1; continue
         o0=it.get('o0',it['o']); it['o0']=o0
         it['o']=[oh(a,c) if not str(a).startswith('<span class="bi-') else a for a,c in zip(o0,v['oar'])] if False else [oh(a,c) for a,c in zip(o0,v['oar'])]
