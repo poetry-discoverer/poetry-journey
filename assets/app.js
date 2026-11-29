@@ -1002,3 +1002,24 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/*ui-v9b: entrance for JS-built pages (exam, review, studied)*/
+(function(){
+  if(document.querySelector('.fade')&&document.documentElement.classList.contains('v9'))return;
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
+  var done=false;
+  function go(root){
+    var els=[].slice.call(root.querySelectorAll('.lesson-head,.plan-card,.card')).filter(function(e){return !e.classList.contains('fade');});
+    if(!els.length||done)return; done=true;
+    document.documentElement.classList.add('v9');
+    els.forEach(function(el,i){el.classList.add('fade');el.style.setProperty('--v9-d',Math.min(i*40,180)+'ms');});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){els.forEach(function(el){el.classList.add('in');});});});
+  }
+  function boot(){
+    var m=document.querySelector('main');if(!m)return;
+    if(m.querySelector('.lesson-head,.plan-card')){go(m);return;}
+    var o=new MutationObserver(function(){if(m.querySelector('.lesson-head,.plan-card')){o.disconnect();go(m);}});
+    o.observe(m,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else setTimeout(boot,0);
+})();

@@ -186,3 +186,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 121. Bilingual rule: every Adab track/extras/glossary/progress/offline header now shows the English name under the Arabic (h1-en); exam/review headers too.
 122. Skills section renamed "مهارات اللغة (Language Skills)" everywhere (dropped محادثة / Conversation), 55 files.
 123. UI v9 refined motion + flat depth live on Adab only (v8 never installed).
+124. v9 entrance also runs on JS-built pages (exam/review/studied) via observer.
