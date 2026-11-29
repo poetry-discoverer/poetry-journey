@@ -1318,7 +1318,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v11-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui-v11.css?v=47';
+    l.href = B + 'ui-v11.css?v=48';
     document.head.appendChild(l);
   }
 
