@@ -172,3 +172,5 @@ header.topbar .stats>.pill,header.topbar .stats>button.pill,header.topbar #zbtn,
 .card h2.ct .ct-ar{flex:1 1 auto;min-width:0}
 .card h2.ct .ct-en{flex:0 0 auto;font-family:'Nunito',system-ui,sans-serif;font-size:.78rem;font-weight:800;color:#8a85a8;white-space:nowrap;text-align:left}
 .card>span:nth-child(2){flex:1 1 auto;min-width:0}
+/*h1-en*/
+h1 .h1-en{display:block;font-family:'Nunito',system-ui,sans-serif;font-size:.62em;font-weight:800;color:#8a85a8;margin-top:4px;line-height:1.2}
