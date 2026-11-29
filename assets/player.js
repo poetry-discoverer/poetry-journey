@@ -205,7 +205,7 @@ function render0(){
   else if(s.t==='section'){ h+='<div class="big">'+(((document.querySelector('.lesson-head .emoji .em')||{}).textContent||'').trim()||'📄')+'</div><h2>'+s.h.replace(/^(<span class="em">.*?<\/span>\s*)+/,'')+'</h2>'+nxt; }
   else if(s.t==='mc'||s.t==='tf'){
     h+='<div class="pl-q">'+s.q+'</div>';
-    const opts=s.t==='tf'?['صح ✅','غلط ❌']:s.opts;
+    const opts=s.t==='tf'?(s.tfo||['صح ✅','غلط ❌']):s.opts;
     opts.forEach((o,k)=>{ h+='<button class="pl-opt" data-k="'+k+'">'+o+'</button>'; });
     h+='<div id="plfb"></div>';
   }
