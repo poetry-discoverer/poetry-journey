@@ -840,7 +840,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
         box.innerHTML = '<div class="pa-top"><button type="button" class="pa-play" aria-label="تشغيل">\u25B6</button><button type="button" class="pa-b" data-d="-10" aria-label="رجوع 10 ثواني">\u202A-10\u202C</button><button type="button" class="pa-b" data-d="10" aria-label="تقدم 10 ثواني">+10</button><span class="pa-time">0:00 / 0:00</span></div><input class="pa-seek" type="range" min="0" max="1000" value="0" aria-label="تقديم وترجيع"><div class="pa-sp"></div>';
         box.appendChild(au);
         var pl = box.querySelector('.pa-play'), sk = box.querySelector('.pa-seek'), tm = box.querySelector('.pa-time'), sp = box.querySelector('.pa-sp'), drag = false;
-        [0.75, 1, 1.25, 1.5, 2].forEach(function (r) {
+        [0.5, 0.8, 1, 1.5, 2].forEach(function (r) {
           var b = document.createElement('button'); b.type = 'button'; b.className = 'pa-s' + (r === 1 ? ' on' : ''); b.textContent = r + '\u00D7';
           b.addEventListener('click', function () { au.playbackRate = r; [].forEach.call(sp.children, function (x) { x.classList.remove('on'); }); b.classList.add('on'); });
           sp.appendChild(b);
