@@ -180,3 +180,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 114. Intensive bilingual quiz data merged (45). Adab quiz set complete.
 115. New Adab home section "قسم الاختصارات الأكاديمية (Academic Abbreviations)" + track-abbr.html shell (regenerate with /tmp/build_abbr_track.py as abbr-NN lessons land).
 116. Splash restyle ui-v6 (lavender, indigo button, 9s auto-close) live. Icons/manifest on hold until Omar picks A or B.
+117. UI v7 resource rows (معاينة + purple download button) live. Omar explicit exception: applies to ALL 3 sites.
