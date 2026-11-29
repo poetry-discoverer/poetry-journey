@@ -426,3 +426,30 @@ header.topbar:has(+#lvstrip),header.topbar:has(~#lvstrip){border-radius:0!import
 #lvstrip{margin-top:-2px!important}
 details.accx>summary small{display:none}
 details.accx>summary{min-height:48px;padding:8px 12px;font-size:.95rem;white-space:nowrap}
+/* ===== step 2: one header block, 102px (replaces the stacked .topbar overrides; old rules kept below this line in earlier files, overridden here) ===== */
+html body header.topbar{background:var(--brand)!important;border:0!important;border-radius:0!important;padding:0 14px 10px!important;transform:none!important;margin:0!important;box-shadow:none!important;height:auto!important;min-height:0!important}
+html body header.topbar .wrap{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;height:48px!important;padding:0!important;margin:0!important;max-width:none!important}
+html body header.topbar .logo{flex:1 1 auto!important;min-width:0!important;order:0!important;display:flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important;overflow:hidden!important;height:48px!important;margin:0!important;padding:0!important;width:auto!important}
+html body header.topbar .logo .hl-t{font-size:17px!important;line-height:1.2!important;margin:0!important;white-space:nowrap!important;width:auto!important;height:auto!important}
+html body header.topbar .logo .hl-i{width:34px!important;height:34px!important;flex:none!important;margin:0!important}
+html body header.topbar .stats{flex:0 0 auto!important;order:1!important;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;justify-content:flex-end!important;width:auto!important;margin:0!important;padding:0!important}
+html body header.topbar .pill{height:32px!important;min-height:0!important;min-width:0!important;padding:0 10px!important;gap:4px!important;font-size:12px!important;line-height:1!important;border-radius:var(--r-pill)!important;box-shadow:none!important}
+html body header.topbar .pill .em{font-size:13px!important;width:15px!important;height:15px!important}
+html body header.topbar .pill.streak,header.topbar #zbtn{padding:0 8px!important}
+html body header.topbar #srbar{margin:0!important;padding:0!important}
+html body header.topbar .sr-row{height:44px!important;padding:0 12px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:var(--r-sm)!important}
+html body header.topbar #srq{font-size:15px!important;padding:0 2px!important;height:42px!important}
+html body header.topbar .logo{gap:4px!important;justify-content:flex-start!important;direction:ltr!important}
+html body header.topbar .logo .hl-t{font-size:14px!important;flex:0 1 auto!important;min-width:0!important}
+html body header.topbar .logo .hl-i{width:30px!important;height:30px!important}
+html body header.topbar .stats{gap:4px!important}
+html body header.topbar .pill{padding:0 7px!important;font-size:11px!important}
+html body header.topbar .pill.streak,html body header.topbar #zbtn,html body header.topbar #sfxp{padding:0 6px!important}
+/* step 2 final: logo stays prominent on its own row, pills on one compact row, search 44px */
+html body header.topbar .wrap{flex-wrap:wrap!important;height:auto!important;row-gap:6px!important;padding:6px 0 0!important}
+html body header.topbar .logo{flex:1 1 100%!important;order:0!important;justify-content:center!important;height:44px!important;gap:8px!important}
+html body header.topbar .logo .hl-t{font-size:20px!important}
+html body header.topbar .logo .hl-i{width:42px!important;height:42px!important}
+html body header.topbar .stats{flex:1 1 100%!important;order:1!important;justify-content:center!important;gap:8px!important;height:32px!important}
+html body header.topbar .stats .pill,html body header.topbar .stats #zbtn,html body header.topbar .stats #sfxp{height:32px!important;min-height:0!important;min-width:0!important;padding:0 10px!important;font-size:12px!important}
+html body header.topbar #srbar{margin-top:6px!important}

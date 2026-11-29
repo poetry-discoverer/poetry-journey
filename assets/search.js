@@ -33,9 +33,9 @@ var seen={};r.res.slice(0,5).forEach(function(x){seen[x.l.id]=1});var rel=[];var
 if(rel.length){h+='<div class="sr-h">دروس مرتبطة بيها</div>';rel.forEach(function(id){var l=titleOf(id);if(l)h+='<a class="sr-it sr-rel" href="'+lessonUrl(id)+'"><b>'+esc(l.t)+'</b><span class="sr-k">'+(NAMES[l.k]||'')+'</span></a>'})}}
 box.innerHTML=h}
 var PH='دوّر على درس أو كلمة أو مصطلح';
-function init(){var bar=document.querySelector('.topbar .wrap');if(!bar||document.getElementById('srbar'))return;
+function init(){var bar=document.querySelector('.topbar');if(!bar||document.getElementById('srbar'))return;
 wrap=document.createElement('div');wrap.id='srbar';wrap.className='sr-wrap';wrap.innerHTML='<div class="sr-row"><span class="sr-ic em">🔎</span><input id="srq" type="search" autocomplete="off" placeholder="'+(PH)+'" aria-label="بحث"></div><div id="srbox" class="sr-box" style="display:none"></div>';
-bar.parentNode.appendChild(wrap);inp=wrap.querySelector('#srq');box=wrap.querySelector('#srbox');
+bar.appendChild(wrap);inp=wrap.querySelector('#srq');box=wrap.querySelector('#srbox');
 inp.addEventListener('focus',function(){load(function(){})});inp.addEventListener('input',draw);
 document.addEventListener('click',function(e){if(!wrap.contains(e.target)){box.style.display='none'}else if(inp.value&&box.innerHTML)box.style.display='block'});
 inp.addEventListener('keydown',function(e){if(e.key==='Escape'){inp.value='';draw()}if(e.key==='Enter'){var a=box.querySelector('a.sr-it');if(a)location.href=a.href}})}
