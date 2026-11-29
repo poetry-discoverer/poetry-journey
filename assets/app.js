@@ -774,7 +774,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v7-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui-v7.css?v=71';
+    l.href = B + 'ui-v7.css?v=72';
     document.head.appendChild(l);
   }
 
@@ -826,6 +826,22 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var v = document.createElement('a');
     v.className = 'vw';
     v.href = /\.xlsx/i.test(h) ? 'https://docs.google.com/viewer?url=' + encodeURIComponent(new URL(h, location.href).href) : h;
+    if (a.classList.contains('mp3-link') || /\.mp3(\?|#|$)/i.test(h)) {
+      /* audio-only preview, played inside the page (Omar 10:28) */
+      v.href = '#'; v.setAttribute('role', 'button'); v.dataset.mp3 = h;
+      v.addEventListener('click', function (e) {
+        e.preventDefault();
+        var row = v.closest('.res-row'), box = row && row.nextElementSibling;
+        if (box && box.classList.contains('pv-audio')) { var au0 = box.querySelector('audio'); if (au0) au0.pause(); box.remove(); return; }
+        [].forEach.call(document.querySelectorAll('audio'), function (x) { try { x.pause(); } catch (er) {} });
+        box = document.createElement('div'); box.className = 'pv-audio';
+        var au = document.createElement('audio'); au.controls = true; au.preload = 'metadata'; au.src = v.dataset.mp3;
+        box.appendChild(au); row.parentNode.insertBefore(box, row.nextSibling);
+        au.play().catch(function () {});
+      });
+      a.parentNode.insertBefore(v, a.nextSibling);
+      return v;
+    }
     v.setAttribute('target', '_blank');
     v.setAttribute('rel', 'noopener');
     a.parentNode.insertBefore(v, a.nextSibling);
