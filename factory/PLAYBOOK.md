@@ -184,3 +184,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 118. Icons variant B (soft gradient) applied + manifest background/theme #5b4bc4 (Omar picked 3rd image). Adab only. lit2-128 header logo also replaced; header uses logo-header.png so unaffected.
 119. UI v7.1 (audio/offline/attachments rows) replaces v7 on all 3 sites. 120. Academic Abbreviations: 27 lessons (abbr-01..27, 179 items, 175 MCQ) + track-abbr.html; build with /tmp/build_abbr.py <json> then /tmp/build_abbr_track.py; bilingual stacked cards English first.
 121. Bilingual rule: every Adab track/extras/glossary/progress/offline header now shows the English name under the Arabic (h1-en); exam/review headers too.
+122. Skills section renamed "مهارات اللغة (Language Skills)" everywhere (dropped محادثة / Conversation), 55 files.
