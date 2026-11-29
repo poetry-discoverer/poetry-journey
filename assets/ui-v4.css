@@ -388,3 +388,9 @@ mark{background:#efeafb!important;color:var(--v4-indigo-d)!important}
 @media (prefers-reduced-motion:reduce){
   header.topbar,.card,.node-row,.btn{transition:none!important;transform:none!important}
 }
+
+/* home groups */
+.home-grp{margin:26px 0 30px;padding:0}
+.home-grp .grp-h{font-size:1.45rem!important;font-weight:900;color:#fff;background:linear-gradient(90deg,#6a5ad6,#8a7be8);margin:0 0 4px;padding:12px 16px;border-radius:16px}
+.home-grp .grp-sub{margin:6px 6px 12px;color:var(--v4-mut,#6b6880);font-weight:700;font-size:.9rem}
+.home-grp .course .course-h{font-size:1.02rem}
