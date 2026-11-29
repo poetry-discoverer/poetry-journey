@@ -424,3 +424,5 @@ body.atc-on #lhead .tags{display:none}
 #lvstrip .lvbar{flex:1 1 40px!important;min-width:24px!important}
 header.topbar:has(+#lvstrip),header.topbar:has(~#lvstrip){border-radius:0!important}
 #lvstrip{margin-top:-2px!important}
+details.accx>summary small{display:none}
+details.accx>summary{min-height:48px;padding:8px 12px;font-size:.95rem;white-space:nowrap}
