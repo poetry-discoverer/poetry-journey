@@ -1773,3 +1773,10 @@ html body .navrow .btn .em{font-size:12px!important}
 #lhlisten span{font-size:13px}
 .pl-listen{display:none!important}
 #lhlisten{color:#3b3470!important;-webkit-text-fill-color:#3b3470!important;font-size:14px!important;font-weight:800!important}#lhlisten.on{color:#8a4b00!important;-webkit-text-fill-color:#8a4b00!important}
+
+/* card number + restart + tappable rail (preview) */
+#plmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 14px 4px;direction:rtl}
+#plmeta .pm-n{font:800 14px/1 inherit;font-family:inherit;color:#3b3470}
+#plmeta .pm-r{height:34px;min-height:34px;padding:0 12px;border-radius:12px;border:1px solid #d9d4ee;background:#fff;color:#3b3470;font:700 13px/1 inherit;font-family:inherit}
+.pl-rail i{cursor:pointer;position:relative}
+.pl-rail i::after{content:'';position:absolute;inset:-14px -3px}
