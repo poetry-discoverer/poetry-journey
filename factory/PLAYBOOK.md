@@ -188,3 +188,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 123. UI v9 refined motion + flat depth live on Adab only (v8 never installed).
 124. v9 entrance also runs on JS-built pages (exam/review/studied) via observer.
 125. Listen mode (Omar 7:59, Adab only): button "استمع للدرس كله من غير أسئلة" on learn cards of audio lessons; plays learn cards back to back with no quizzes/questions, stops at the end card; patched in player.js (listen, listenNext, listenAdv). player.js is shared code, so TEFL copies are untouched.
+126. Abbreviation audio wired: 564 clips, 100% of learn cards in all 27 lessons (Achird). The zips arrived with the first letters of some filenames cut off (bbr-/br-); recovered by regex on NN-KKK.
