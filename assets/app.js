@@ -774,7 +774,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v7-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui-v7.css?v=73';
+    l.href = B + 'ui-v7.css?v=74';
     document.head.appendChild(l);
   }
 
@@ -806,9 +806,10 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     dl.setAttribute('title', 'تحميل');
     dl.innerHTML = DL;
 
+    var pv = row.querySelector('a.vw');
+    if (!pv && /\.mp3(\?|#|$)/i.test(lbl.getAttribute('href') || '')) pv = makePreview(lbl);
     lbl.parentNode.replaceChild(t, lbl);
 
-    var pv = row.querySelector('a.vw');
     if (pv) preview(pv);
 
     row.appendChild(dl);          /* last in DOM = leftmost in RTL */
