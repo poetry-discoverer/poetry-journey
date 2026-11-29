@@ -40,6 +40,10 @@ function once(k,n,label){ const s=st(); if(s.sx[k]) return; s.sx[k]=1; sv(s); xp
 // ---- sound: shared <audio> element (unlocked by the first tap) + WebAudio sfx
 const A=new Audio(); A.preload='auto';
 let unlocked=false, speed=1;
+let listen=false, listenI=-1; // listen mode: learn cards play one after another, no questions
+function listenFind(from){ for(let j=from;j<S.length;j++){ if(S[j].t==='learn') return j; } return -1; }
+function listenAdv(){ if(!listen||idx!==listenI) return; const i=listenI; setTimeout(()=>{ if(listen&&idx===i) listenNext(); },500); }
+function listenNext(){ const j=listenFind(idx+1); if(j<0){ listen=false; idx=S.length-1; } else idx=j; render(); try{ window.scrollTo({top:0}); }catch(e){} }
 function soundOn(){ return st().mute!==true; }
 function stopAudio(){ A.onplay=A.onpause=A.onended=A.ontimeupdate=A.onerror=null; stopWA(); try{A.pause()}catch(e){} document.querySelectorAll('.pl-card.playing').forEach(c=>c.classList.remove('playing')); }
 let ctx=null;
@@ -73,7 +77,7 @@ function showErr(card,msg){ if(!card) return; card.classList.remove('playing'); 
 function clearErr(card){ const e=card&&card.querySelector('.pl-err'); if(e) e.remove(); }
 function playWA(id,card){ // fallback: decode with WebAudio
   const c=ac(); if(!c) { showErr(card,'🔇 المتصفح ده مش بيشغّل الصوت. جرّب تفتح الملف في Chrome.'); return; }
-  const go=buf=>{ stopWA(); const src=c.createBufferSource(); src.buffer=buf; src.playbackRate.value=speed; src.connect(c.destination); src.onended=()=>{ if(card) card.classList.remove('playing'); }; src.start(0); cur=src; if(card) card.classList.add('playing'); clearErr(card); };
+  const go=buf=>{ stopWA(); const src=c.createBufferSource(); src.buffer=buf; src.playbackRate.value=speed; src.connect(c.destination); src.onended=()=>{ if(card) card.classList.remove('playing'); listenAdv(); }; src.start(0); cur=src; if(card) card.classList.add('playing'); clearErr(card); };
   if(bufs[id]) return go(bufs[id]);
   try{ const r=/^data:/.test(rawUrl(id))?toBytes(rawUrl(id)).a.buffer:null;
     const dec=r?Promise.resolve(r):fetch(clipUrl(id)).then(x=>x.arrayBuffer());
@@ -88,7 +92,7 @@ function playClip(id,card){
   A.src=clipUrl(id); A._id=id; A.playbackRate=speed;
   A.onplay=()=>{ if(card&&A.currentTime<0.3) card._man=false; if(card) card._cur=null; autoTab(card); clearErr(card); if(card) card.classList.add('playing'); if(btn) btn.textContent='⏸'; };
   A.onpause=()=>{ if(card) card.classList.remove('playing'); if(btn) btn.textContent='▶'; };
-  A.onended=()=>{ if(card) card.classList.remove('playing'); if(btn) btn.textContent='▶'; };
+  A.onended=()=>{ if(card) card.classList.remove('playing'); if(btn) btn.textContent='▶'; listenAdv(); };
   A.ontimeupdate=()=>{ uiTime(card); autoTab(card); }; A.onloadedmetadata=()=>uiTime(card); A.ondurationchange=()=>uiTime(card);
   A.onerror=()=>{ if(failed) return; failed=true; playWA(id,card); };
   const pr=A.play();
@@ -195,6 +199,9 @@ function addRev(){ const cur=S[idx]; if(cur&&cur.t==='learn'){ return; } if(fals
     document.body.appendChild(o); const close=()=>{ o.remove(); }; document.getElementById('plrevx').onclick=close; o.addEventListener('click',e=>{ if(e.target===o) close(); }); }; }
 function render0(){
   stopAudio();
+  if(listen&&S[idx].t!=='learn'&&S[idx].t!=='end'){ const j=listenFind(idx); if(j>=0) idx=j; else { listen=false; idx=S.length-1; } }
+  if(S[idx].t==='end') listen=false;
+  listenI=idx;
   if(S[idx].t==='end'&&missed.length&&!reviewed){ review(); return; }
   const s=S[idx]; const pct=Math.round(idx/(S.length-1)*100);
   const st0=st(); if(!PEEK) st0.steps[LID]=idx; if(!PEEK) st0.last={id:LID,t:Date.now(),title:(document.querySelector('#lhead h1')||{}).textContent||LID}; save(st0);
@@ -225,6 +232,8 @@ function render0(){
   document.getElementById('plmute').onclick=()=>{ const q=st(); q.mute=soundOn(); save(q); if(q.mute) stopAudio(); else { ac(); sfx('click'); } document.getElementById('plmute').textContent=soundOn()?'🔊':'🔇'; };
   if(s.t==='section'&&!back&&idx>0) sfx('power');
   if(s.t==='learn'&&unlocked) playClip(s.a,card);
+  if(s.t==='learn'&&listen&&!hasClip(s.a)){ const i0=idx; setTimeout(()=>{ if(listen&&idx===i0) listenNext(); },3500); }
+  if(s.t==='learn'&&S.some(x=>x.t==='learn'&&hasClip(x.a))){ const lb=document.createElement('button'); lb.className='pl-listen'; lb.textContent=listen?'⏹ إيقاف وضع الاستماع':'🎧 استمع للدرس كله من غير أسئلة'; lb.onclick=()=>{ if(listen){ listen=false; stopAudio(); lb.textContent='🎧 استمع للدرس كله من غير أسئلة'; return; } listen=true; unlocked=true; ac(); const s0=st(); if(s0.mute){ s0.mute=false; save(s0); } render(); }; card.insertBefore(lb,card.firstChild); }
   if(s.t==='learn'&&!unlocked&&hasClip(s.a)){ const bb=card.querySelector('.pl-play'); if(bb) bb.classList.add('pulse'); const hint=document.createElement('div'); hint.className='pl-tap'; hint.textContent='🎧 اضغط ▶ مرة واحدة وبعدها الصوت هيشتغل لوحده'; card.insertBefore(hint,card.firstChild); }
   const bk=card.querySelector('.pl-back'); if(bk) bk.onclick=()=>{ unlocked=true; sfx('click'); if(idx>0){ idx--; back=true; render(); scrollTo(0,0);} };
   const nb=document.getElementById('plnext');

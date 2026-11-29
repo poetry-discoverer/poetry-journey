@@ -174,3 +174,6 @@ header.topbar .stats>.pill,header.topbar .stats>button.pill,header.topbar #zbtn,
 .card>span:nth-child(2){flex:1 1 auto;min-width:0}
 /*h1-en*/
 h1 .h1-en{display:block;font-family:'Nunito',system-ui,sans-serif;font-size:.62em;font-weight:800;color:#8a85a8;margin-top:4px;line-height:1.2}
+/*pl-listen*/
+.pl-listen{display:block;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid #cfc8f3;background:#f1eefc;color:#44379c;font:inherit;font-weight:900;font-size:1rem;cursor:pointer}
+.pl-listen:active{transform:scale(.985)}
