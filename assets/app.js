@@ -774,7 +774,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v7-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui-v7.css?v=74';
+    l.href = B + 'ui-v7.css?v=75';
     document.head.appendChild(l);
   }
 
@@ -838,7 +838,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
         box = document.createElement('div'); box.className = 'pv-audio'; box.setAttribute('dir', 'ltr');
         var au = document.createElement('audio'); au.preload = 'metadata'; au.src = v.dataset.mp3;
         function fm(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
-        box.innerHTML = '<div class="pa-top"><button type="button" class="pa-play" aria-label="تشغيل">\u25B6</button><button type="button" class="pa-b" data-d="-10" aria-label="رجوع 10 ثواني">\u202A-10\u202C</button><button type="button" class="pa-b" data-d="10" aria-label="تقدم 10 ثواني">+10</button><span class="pa-time">0:00 / 0:00</span></div><input class="pa-seek" type="range" min="0" max="1000" value="0" aria-label="تقديم وترجيع"><div class="pa-sp"></div>';
+        box.innerHTML = '<div class="pa-top"><button type="button" class="pa-play" aria-label="تشغيل">\u25B6\uFE0E</button><button type="button" class="pa-b" data-d="-10" aria-label="رجوع 10 ثواني">\u202A-10\u202C</button><button type="button" class="pa-b" data-d="10" aria-label="تقدم 10 ثواني">+10</button><span class="pa-time">0:00 / 0:00</span></div><input class="pa-seek" type="range" min="0" max="1000" value="0" aria-label="تقديم وترجيع"><div class="pa-sp"></div>';
         box.appendChild(au);
         var pl = box.querySelector('.pa-play'), sk = box.querySelector('.pa-seek'), tm = box.querySelector('.pa-time'), sp = box.querySelector('.pa-sp'), drag = false;
         [0.5, 0.8, 1, 1.5, 2].forEach(function (r) {
@@ -849,7 +849,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
         pl.addEventListener('click', function () { if (au.paused) au.play().catch(function () {}); else au.pause(); });
         [].forEach.call(box.querySelectorAll('.pa-b'), function (b) { b.addEventListener('click', function () { au.currentTime = Math.max(0, Math.min(au.duration || 1e9, au.currentTime + (+b.dataset.d))); }); });
         au.addEventListener('play', function () { pl.textContent = '\u275A\u275A'; pl.setAttribute('aria-label', 'إيقاف مؤقت'); });
-        au.addEventListener('pause', function () { pl.textContent = '\u25B6'; pl.setAttribute('aria-label', 'تشغيل'); });
+        au.addEventListener('pause', function () { pl.textContent = '\u25B6\uFE0E'; pl.setAttribute('aria-label', 'تشغيل'); });
         function upd() { if (!drag && au.duration) sk.value = Math.round(au.currentTime / au.duration * 1000); tm.textContent = fm(au.currentTime) + ' / ' + fm(au.duration); }
         au.addEventListener('timeupdate', upd); au.addEventListener('loadedmetadata', upd);
         sk.addEventListener('input', function () { drag = true; if (au.duration) { au.currentTime = sk.value / 1000 * au.duration; } });
