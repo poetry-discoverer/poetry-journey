@@ -621,3 +621,52 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
   }
   return op.apply(this,arguments); };
  }catch(e){} })();
+
+/*ui-v5*/
+/* ============================================================
+   آداب الإنجليزية — UI v5 behaviour layer (2026-11-29)
+   Adds ui-v5.css after ui-v4.css and flags the quiz view.
+   Load with ONE line after ui-v4.js:
+     <script src="assets/ui-v5.js" defer></script>
+   ============================================================ */
+(function () {
+  'use strict';
+  function base() {
+    try {
+      var s = [].slice.call(document.scripts).filter(function (x) { return /assets\/ui-v[0-9]\.js/.test(x.src) || /assets\/app\.js/.test(x.src); })[0];
+      if (s && s.src) return s.src.replace(/ui-v[0-9]\.js.*$/, '').replace(/app\.js.*$/, '');
+    } catch (e) {}
+    return 'assets/';
+  }
+  var B = base();
+
+  function css() {
+    if (document.getElementById('ui-v5-css')) return;
+    var l = document.createElement('link');
+    l.id = 'ui-v5-css';
+    l.rel = 'stylesheet';
+    l.href = B + 'ui-v5.css?v=5';
+    document.head.appendChild(l);
+  }
+
+  /* a quiz is on screen → let the header scroll away so the question
+     gets the whole viewport (the header itself is untouched) */
+  function quizMode() {
+    var on = false;
+    function check() {
+      var now = !!document.querySelector('.pl-card, .pl-q');
+      if (now !== on) { on = now; document.body.classList.toggle('v5-quiz', now); }
+    }
+    check();
+    try {
+      new MutationObserver(check).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
+  function boot() {
+    try { css(); } catch (e) {}
+    try { quizMode(); } catch (e) {}
+  }
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
