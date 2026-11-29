@@ -1087,7 +1087,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v10-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui-v10.css?v=10';
+    l.href = B + 'ui-v10.css?v=101';
     document.head.appendChild(l);
   }
 
