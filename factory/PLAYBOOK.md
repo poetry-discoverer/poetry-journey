@@ -181,3 +181,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 115. New Adab home section "قسم الاختصارات الأكاديمية (Academic Abbreviations)" + track-abbr.html shell (regenerate with /tmp/build_abbr_track.py as abbr-NN lessons land).
 116. Splash restyle ui-v6 (lavender, indigo button, 9s auto-close) live. Icons/manifest on hold until Omar picks A or B.
 117. UI v7 resource rows (معاينة + purple download button) live. Omar explicit exception: applies to ALL 3 sites.
+118. Icons variant B (soft gradient) applied + manifest background/theme #5b4bc4 (Omar picked 3rd image). Adab only. lit2-128 header logo also replaced; header uses logo-header.png so unaffected.
