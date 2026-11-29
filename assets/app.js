@@ -1088,7 +1088,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v10-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui.css?v=2';
+    l.href = B + 'ui.css?v=6';
     document.head.appendChild(l);
   }
 
@@ -1318,7 +1318,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v11-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui.css?v=2';
+    l.href = B + 'ui.css?v=6';
     document.head.appendChild(l);
   }
 
@@ -1479,3 +1479,13 @@ function fixNav(){ var n=document.querySelector('.navrow'); if(!n||n.getAttribut
   if(!hasNext) n.appendChild(dis('الدرس اللي بعده',null,false));
   [].forEach.call(n.querySelectorAll('a.btn'),function(x){ if(!x.textContent.trim()) x.textContent='كل دروس الكورس'; }); }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fixNav); else fixNav(); window.addEventListener('load',fixNav); })();
+
+;(function(){ /* safety net: stylesheet missing or stale -> clear caches and reload once */
+function ok(){ try{ return getComputedStyle(document.documentElement).getPropertyValue('--css-ok').trim()==='1'; }catch(e){ return true; } }
+function heal(){ if(ok()) { try{ sessionStorage.removeItem('cssHeal'); }catch(e){} return; }
+  try{ if(sessionStorage.getItem('cssHeal')) return; sessionStorage.setItem('cssHeal','1'); }catch(e){ return; }
+  var p=[]; try{ if(navigator.serviceWorker) p.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); })); }catch(e){}
+  try{ if(window.caches) p.push(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return !/offline/.test(k); }).map(function(k){ return caches.delete(k); })); })); }catch(e){}
+  Promise.all(p).catch(function(){}).then(function(){ location.reload(); }); }
+window.addEventListener('load',function(){ setTimeout(heal,1800); });
+})();

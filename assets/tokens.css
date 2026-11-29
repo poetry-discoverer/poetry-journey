@@ -10,3 +10,7 @@
   --h-header:102px; --h-band:64px; --h-ctl:44px; --h-ctl-lg:48px;
   --sh-1:0 1px 2px rgba(47,45,69,.06); --sh-2:0 8px 24px rgba(47,45,69,.12);
 }
+
+/* critical-icons: a missing stylesheet must never show giant icons */
+svg.i10,.em svg{width:1.1em;height:1.1em;max-width:64px;max-height:64px}
+button svg,a svg,summary svg,details svg{max-width:64px;max-height:64px}
