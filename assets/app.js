@@ -609,3 +609,5 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
   else boot();
 })();
 
+/*ui-v4-courserow*/ (function(){ function fix(){ try{ document.querySelectorAll('a.vw').forEach(function(v){ var a=v.previousElementSibling; if(!a||!a.classList.contains('pdf-link')||v.closest('.res-row')||v.closest('#lhead')) return; var row=document.createElement('div'); row.className='res-row'; a.parentNode.insertBefore(row,a); a.classList.add('rl'); a.removeAttribute('style'); v.removeAttribute('style'); row.appendChild(a); row.appendChild(v); }); }catch(e){} }
+  [300,900,2000,4000].forEach(function(t){ setTimeout(fix,t); }); })();
