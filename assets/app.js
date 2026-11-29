@@ -477,8 +477,8 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
 }catch(e){}})();
 
 /*hl3*/ (function(){ try{ var a=document.querySelector('.topbar .logo'); if(!a||a.dataset.hl) return; var im=a.querySelector('img'); var src=im?im.getAttribute('src'):''; if(!src){var sc0=[...document.scripts].find(function(x){return /assets\/app\.js/.test(x.src)}); src=(sc0?sc0.src.replace(/app\.js.*$/,''):'assets/')+'icons/lit2-128.png';} a.dataset.hl='1';
-  a.innerHTML='<span class="hl-t hl-l">English is</span><img class="hl-i" src="'+src+'" alt="" width="128" height="128"><span class="hl-t hl-r">very easy</span>';
-  var l=document.createElement('link'); l.rel='stylesheet'; var sc=[...document.scripts].find(function(x){return /assets\/app\.js/.test(x.src)}); l.href=(sc?sc.src.replace(/app\.js.*$/,''):'assets/')+'header.css?v=hl4'; document.head.appendChild(l); }catch(e){} })();
+  a.innerHTML='<span class="hl-t hl-l">English is</span><img class="hl-i" src="'+src.replace(/icons\/[^\/]*$/,'icons/logo-header.png')+'" alt="" width="128" height="128"><span class="hl-t hl-r">very easy</span>';
+  var l=document.createElement('link'); l.rel='stylesheet'; var sc=[...document.scripts].find(function(x){return /assets\/app\.js/.test(x.src)}); l.href=(sc?sc.src.replace(/app\.js.*$/,''):'assets/')+'header.css?v=hl5'; document.head.appendChild(l); }catch(e){} })();
 /*ui-v4*/
 /* ============================================================
    آداب الإنجليزية — UI v4 behaviour layer  (2026-11-29)

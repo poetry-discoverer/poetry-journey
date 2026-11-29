@@ -12,3 +12,9 @@
 .topbar .logo .hl-l,.topbar .logo .hl-r{text-align:center!important}
 .topbar .logo .hl-i{width:clamp(70px,19vw,104px)!important;border-radius:24%!important;box-shadow:0 4px 12px rgba(70,55,160,.28),0 0 0 3px #fff,0 0 0 4px #e4e0f2}
 @media(min-width:700px){.topbar .logo .hl-i{width:110px!important}.topbar .logo .hl-t{font-size:2.8rem!important}.topbar .logo{column-gap:24px!important}}
+
+/* v4: purple full-width header, logo without a frame, light lettering */
+header.topbar,.topbar{background:linear-gradient(180deg,#5a49c9,#6a5ad6)!important;border-bottom:0!important;backdrop-filter:none!important}
+.topbar .logo .hl-i{border-radius:0!important;box-shadow:none!important;border:0!important;background:none!important;filter:drop-shadow(0 3px 8px rgba(30,20,90,.35))}
+.topbar .logo .hl-t{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-shadow:0 1px 6px rgba(30,20,90,.35)}
+.topbar .sr-wrap,.topbar .stats{background:transparent!important}
