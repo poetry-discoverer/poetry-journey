@@ -64,7 +64,7 @@ function refreshHeader(){
   { const k=s.streak||{n:0,last:''}, t=dayKey(), y=dayKey(new Date(Date.now()-864e5)); const live=(k.last===t||k.last===y)?k.n:0;
     document.querySelectorAll('.pill.streak').forEach(el=>{ el.innerHTML='<span class="em">🔥</span> '+(live?'<b>'+live+'</b> '+(live===1?'يوم':'أيام'):'ابدأ سلسلتك'); el.title=live?'سلسلة أيام متتالية. أفضل سلسلة: '+(k.best||live):'ذاكر النهارده وابدأ سلسلة أيام'; });
     const lv=levelOf(s.xp||0); let st=document.getElementById('lvstrip');
-    if(!st){ const h=document.querySelector('header.topbar'); if(h){ st=document.createElement('div'); st.id='lvstrip'; st.className='lvstrip'; h.insertAdjacentElement('afterend',st); } }
+    if(!st){ const h=document.querySelector('header.topbar'); if(h){ st=document.createElement('div'); st.id='lvstrip'; st.className='lvstrip'; h.appendChild(st); } }
     if(st){ const g=s.goal||200, dx=(s.daily&&s.daily.d===dayKey())?s.daily.xp:0, dp=Math.min(1,dx/g), C=2*Math.PI*11, bp=(location.pathname.indexOf('/lessons/')>-1?'../':'')+'progress.html#badges', nb=Object.keys(s.badges||{}).length;
       const ring='<svg class="ring" width="30" height="30" viewBox="0 0 28 28" role="img" aria-label="الهدف اليومي: '+Math.min(dx,g)+' من '+g+' نقطة"><circle cx="14" cy="14" r="11" fill="none" stroke="#e4e0f2" stroke-width="4"/><circle cx="14" cy="14" r="11" fill="none" stroke="'+(dp>=1?'#35a672':'#6a5ad6')+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(C*dp).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 14 14)"/>'+(dp>=1?'<text x="14" y="18.5" text-anchor="middle" font-size="12" fill="#35a672" font-weight="900">✓</text>':'')+'</svg>';
       st.innerHTML='<div class="wrap">'+ring+'<span class="lvn">مستوى '+lv.L+'</span><span class="lvbar" role="progressbar" aria-label="التقدم للمستوى التالي" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+lv.pct+'"><i style="width:'+lv.pct+'%"></i></span><span class="lvx">'+(s.xp||0)+' / '+lv.hi+'</span><a class="lvb" href="'+bp+'" aria-label="أوسمتي: '+nb+'">🏅 '+nb+'</a></div>'; } }
@@ -1318,7 +1318,7 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
     var l = document.createElement('link');
     l.id = 'ui-v11-css';
     l.rel = 'stylesheet';
-    l.href = B + 'ui-v11.css?v=38';
+    l.href = B + 'ui-v11.css?v=40';
     document.head.appendChild(l);
   }
 
@@ -1350,6 +1350,7 @@ function band(){
       var t=Math.round(rows[0].getBoundingClientRect().top - hb) - 8;
       if(t>40) y=t;
     }
+    if(h.id==='lhead'&&/\/lessons\//.test(location.pathname)){ h.style.setProperty('background-image','none','important'); h.style.setProperty('background-color','#44379c','important'); h.style.setProperty('color','#fff','important'); return; }
     h.style.setProperty('--v11band', y+'px');
     /* the flattening passes wrote inline !important backgrounds; the band has
        to be written inline too or it can never win */
@@ -1458,10 +1459,12 @@ function build(){
   if(!d){ d=document.createElement('details'); d.className='accx'; var s=document.createElement('summary'); s.innerHTML='<span class="em">📎</span> ملحقات الدرس <small>(PDF · خريطة ذهنية · أوفلاين)</small>'; d.appendChild(s);
     d.addEventListener('toggle',function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e){} }); }
   var moved=0; [].slice.call(h.children).forEach(function(c){
-    if(c===d||c.classList.contains('emoji')||c.tagName==='H1'||c.tagName==='P'||c.classList.contains('tags')||c.classList.contains('h1-en')) return;
+    if(c===d||c.classList.contains('emoji')||c.tagName==='H1'||c.tagName==='P'||c.classList.contains('tags')||c.classList.contains('h1-en')||c.classList.contains('lh-ring')||c.classList.contains('lh-att')) return;
     d.appendChild(c); moved++; });
   if(moved&&!d.parentNode) h.parentNode.insertBefore(d,h.nextSibling); if(d.parentNode&&d.previousElementSibling!==h&&d.closest('#lhead')) h.parentNode.insertBefore(d,h.nextSibling); try{ [].forEach.call(document.querySelectorAll('#lhead .res-list'),function(e){ if(!e.children.length) e.remove(); }); var ns=document.querySelector('.nosound'); if(ns&&d.querySelector('summary')&&!d.querySelector('.atc-soon')){ ns.remove(); var ch=document.createElement('span'); ch.className='atc-n atc-soon'; ch.textContent='الصوت قريبًا'; d.querySelector('summary').appendChild(ch); } }catch(e){} if(d.parentNode){ document.body.classList.add('atc-on'); if(!d.__m){ d.__m=1; var sm=d.querySelector('summary'); if(sm&&!sm.querySelector('.atc-n')){ var n=d.querySelectorAll('a').length; var c=document.createElement('span'); c.className='atc-n'; c.textContent=n+' ملفات'; sm.appendChild(c); } try{ if(localStorage.getItem('atcOpen')==='1') d.open=true; }catch(e){} d.addEventListener('toggle',function(){ try{ localStorage.setItem('atcOpen',d.open?'1':'0'); }catch(e){} }); } }
 }
 function go(){ build(); var h=document.getElementById('lhead'); if(h&&window.MutationObserver){ new MutationObserver(function(){ build(); }).observe(h,{childList:true}); } }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
+
+;(function(){ function tbh(){ var h=document.querySelector('header.topbar'); if(h) document.documentElement.style.setProperty('--tbh',h.offsetHeight+'px'); } window.addEventListener('load',tbh); window.addEventListener('resize',tbh); setInterval(tbh,1500); })();

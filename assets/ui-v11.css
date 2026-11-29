@@ -453,3 +453,27 @@ html body header.topbar .logo .hl-i{width:42px!important;height:42px!important}
 html body header.topbar .stats{flex:1 1 100%!important;order:1!important;justify-content:center!important;gap:8px!important;height:32px!important}
 html body header.topbar .stats .pill,html body header.topbar .stats #zbtn,html body header.topbar .stats #sfxp{height:32px!important;min-height:0!important;min-width:0!important;padding:0 10px!important;font-size:12px!important}
 html body header.topbar #srbar{margin-top:6px!important}
+/* step 3: 64px lesson band */
+html body main.wrap #lhead.lesson-head{position:sticky!important;top:0;z-index:40;display:grid!important;grid-template-columns:38px 1fr auto auto;align-items:center;gap:10px;height:64px!important;min-height:0!important;padding:0 12px!important;margin:0 0 8px!important;background:#44379c!important;border-radius:0 0 var(--r-lg) var(--r-lg)!important;overflow:visible}
+html body main.wrap #lhead.lesson-head>*{margin:0!important}
+html body main.wrap #lhead .emoji{width:38px!important;height:38px!important;font-size:19px!important;border-radius:var(--r-sm)!important;background:rgba(255,255,255,.16)!important;display:grid!important;place-items:center;padding:0!important}
+html body main.wrap #lhead .emoji svg{width:20px;height:20px}
+html body main.wrap #lhead h1{font-size:15px!important;font-weight:700!important;line-height:1.25!important;padding:0!important;text-align:start!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body main.wrap #lhead>p,html body main.wrap #lhead .tags,html body main.wrap #lhead .h1-en,html body main.wrap #lhead .res-list,html body main.wrap #lhead details.mm,html body main.wrap #lhead .nosound{display:none!important}
+#lhead .lh-ring{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;background:conic-gradient(var(--accent) 0 var(--p,0%),rgba(255,255,255,.22) 0);position:relative}
+#lhead .lh-ring i{position:absolute;inset:4px;border-radius:50%;background:#44379c}
+#lhead .lh-ring b{position:relative;z-index:1;font-size:10px}
+#lhead .lh-att{height:30px;display:inline-flex;align-items:center;gap:5px;padding:0 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);color:#fff;font:700 12px/1 inherit;font-family:inherit;cursor:pointer}
+details.accx{display:none}
+details.accx.sheet{display:block;position:fixed;inset-inline:12px;top:calc(var(--tbh,180px) + 72px);z-index:45;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:8px;max-height:calc(100vh - var(--tbh,180px) - 96px);overflow:auto}
+details.accx>summary{display:none!important}
+
+/* design review fixes 1-4 */
+html body header.topbar{position:sticky!important;top:0;z-index:50;border-radius:0 0 var(--r-lg) var(--r-lg)!important}
+html body header.topbar #lvstrip{display:block!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;height:32px;padding:0}
+html body header.topbar #lvstrip .wrap{height:32px;padding:0 14px!important;margin:0 auto}
+html body main.wrap #lhead.lesson-head{top:var(--tbh,180px)!important;margin-top:0!important}
+html body:has(header.topbar.tb-hide) main.wrap #lhead.lesson-head{top:0!important}
+.sr-box{border-radius:var(--r-lg)!important;box-shadow:0 8px 24px rgba(47,45,69,.12)!important}
+.sr-it{border-radius:14px!important}
+#lhead .lh-att{width:38px;height:38px;padding:0;justify-content:center;font-size:17px}
