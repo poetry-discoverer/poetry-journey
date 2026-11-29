@@ -160,3 +160,9 @@ body{font-size:16px}
 @media (prefers-reduced-motion:reduce){
   .pl-opt{transition:none!important}
 }
+
+/* v5 fix 1: the global .pl-bar{height:6px} squashed the flashcard stepper (prev/count/next) and the card covered it */
+.pl-top .pl-bar.pl-stepper,.pl-top .pl-bar.pl-segs{height:auto!important;min-height:0!important}
+.pl-top .pl-bar.pl-stepper{overflow:visible!important}
+/* v5 fix 2: the four header controls share one size */
+header.topbar .stats>.pill,header.topbar .stats>button.pill,header.topbar #zbtn,header.topbar #sfxp{height:40px!important;min-height:40px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
