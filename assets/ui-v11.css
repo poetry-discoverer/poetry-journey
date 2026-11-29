@@ -386,3 +386,5 @@ html body main.wrap #lhead.lesson-head{
 /* v11.2: option cards read the same: no lavender chip on some English words only */
 #player .pl-opt .bi-oe .en,.pl-opt .bi-oe .en{background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
 .lesson-head.lesson-head h1{padding-bottom:12px!important}
+
+.praise.k-exam .pq,.praise.k-exam .pa,.praise.k-exam .pw{display:none}.praise.k-exam{padding:8px 14px 6px}
