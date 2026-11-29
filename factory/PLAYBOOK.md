@@ -176,3 +176,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 110. Home: psycholinguistics section renamed "قسم علوم اللغة (Linguistics)"; all glossaries (poetry + grammar terms) moved to new section "قسم المصطلحات الأكاديمية (Terminology)". Adab only.
 111. Psy bilingual quiz data merged (378 entries).
 112. Comp bilingual quiz data merged (384 entries).
+113. Essay (241) and lt (200) bilingual quiz data merged.
