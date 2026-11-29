@@ -168,3 +168,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 102. Header v4 (Omar 6:40, Adab only): full purple gradient header, logo without frame (transparent icons/logo-header.png, keyed from logo-512), white lettering. Flashcard stepper fix: ui-v5 .pl-bar{height:6px} squashed .pl-stepper; fixed with height:auto. Header controls equal 40px. Home track cards show Arabic title right, English name left (h2.ct).
 103. Verbs 41-50 audio wired (530 clips, 53 per lesson) with wire_audio.py.
 104. Grammar bilingual quiz data merged (1,482 entries), Adab only.
+105. Grammar-c2 true/false bilingual fix merged (114 entries), Adab only.
