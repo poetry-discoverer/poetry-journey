@@ -167,3 +167,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 101. Track rename (Omar 6:37, Adab only): skills track is "مهارات اللغة: محادثة (Conversation)" in home, track page, extras, lessons tags, qz.js, search.js NAMES.
 102. Header v4 (Omar 6:40, Adab only): full purple gradient header, logo without frame (transparent icons/logo-header.png, keyed from logo-512), white lettering. Flashcard stepper fix: ui-v5 .pl-bar{height:6px} squashed .pl-stepper; fixed with height:auto. Header controls equal 40px. Home track cards show Arabic title right, English name left (h2.ct).
 103. Verbs 41-50 audio wired (530 clips, 53 per lesson) with wire_audio.py.
+104. Grammar bilingual quiz data merged (1,482 entries), Adab only.
