@@ -611,3 +611,13 @@ setInterval(function(){try{if(document.visibilityState==='hidden')return;if(busy
 
 /*ui-v4-courserow*/ (function(){ function fix(){ try{ document.querySelectorAll('a.vw').forEach(function(v){ var a=v.previousElementSibling; if(!a||!a.classList.contains('pdf-link')||v.closest('.res-row')||v.closest('#lhead')) return; var row=document.createElement('div'); row.className='res-row'; a.parentNode.insertBefore(row,a); a.classList.add('rl'); a.removeAttribute('style'); v.removeAttribute('style'); row.appendChild(a); row.appendChild(v); }); }catch(e){} }
   [300,900,2000,4000].forEach(function(t){ setTimeout(fix,t); }); })();
+
+/*calm-sounds*/ (function(){ try{ var P=HTMLMediaElement.prototype, op=P.play, VOL=0.45, FADE=1800;
+ P.play=function(){ var e=this, s=''; try{ s=e.currentSrc||e.src||''; }catch(x){}
+  if(/\/(basmala|salawat|alhamdulillah|welcome-\d)\.mp3/.test(s)){
+   try{ if(e.__cf){clearInterval(e.__cf);} e.volume=0; var t0=Date.now();
+    e.__cf=setInterval(function(){ var k=Math.min(1,(Date.now()-t0)/FADE); try{ e.volume=VOL*k*k*(3-2*k); }catch(x){} if(k>=1||e.paused||e.ended){ clearInterval(e.__cf); try{ if(!e.paused&&!e.ended)e.volume=VOL; }catch(x){} } },40);
+   }catch(x){}
+  }
+  return op.apply(this,arguments); };
+ }catch(e){} })();
