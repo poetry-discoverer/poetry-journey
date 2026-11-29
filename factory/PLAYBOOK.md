@@ -164,3 +164,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 98. Calm sounds (Omar 6:32, Adab only): basmala, salawat (incl. loop), alhamdulillah, welcome clips play at volume 0.45 with an 1.8s smooth fade-in. Block /*calm-sounds*/ at the end of app.js wraps HTMLMediaElement.play. Praise clips and lesson audio unchanged.
 99. Home order changed (Omar 6:34): قسم القواعد first, then "الأدب: شعر ونثر ونقد" (poetry, myth, history, analysis, criticism, theory, comparative, essay), then مهارات اللغة, علم اللغة, التدريب. Replaces item 97.
 100. UI v5 (Adab only): assets/ui-v5.css + ui-v5.js appended to app.js (/*ui-v5*/): quiz card layout, quiz mode header scrolls away, exam list 2 cols, tap targets. History bilingual merged with merge_bi.py.
+101. Track rename (Omar 6:37, Adab only): skills track is "مهارات اللغة: محادثة (Conversation)" in home, track page, extras, lessons tags, qz.js, search.js NAMES.
