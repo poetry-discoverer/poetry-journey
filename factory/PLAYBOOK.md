@@ -208,3 +208,7 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 - Phrasal: removed the "الندرة | المجال" line from card 2 (phrasal-38..42, l2-01..20); phrasal-37 tag fixed.
 - ilq in-lesson questions inserted into skills-01..11 (flag ilq:1); step indexes shifted.
 - Lesson-complete card: «الدرس التالي ←» button (#plnextlesson) under «امتحان الدرس», follows navrow next link, hidden on last lesson (player.js, Adab only).
+- Omar 9:13 (via Main): full publish routine restored (/tmp/pubsite.sh: node --check, count check, next-lesson button check, clip check, SW bump, push, live SW check).
+- Cache wipe/unregister in the css-heal safety net is limited to each site's own cache prefix (SITE.cn) and own SW scope. Prefixes: poetry-, tefl-, tefl2-, azhar-.
+- English title audit: every static section title on the TEFL sites now shows the English name (h2.ct / h1-en); exam, review, targeted exams h1 too. ui.css?v=12 on both TEFL sites.
+- Adab-only extras (extras-*.html content, how-to videos, grammar glossary, studied/targeted exams on BANK) are not ported: they depend on Adab content/BANK that TEFL lacks. PDFs: TEFL sites already carry their own pdf/ and exampdf/.
