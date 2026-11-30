@@ -184,7 +184,7 @@ function review(){
       if(k===ans){ b.classList.add('right'); sfx('right'); burst(b); const q=st(); const key=LID+':rv:'+S.indexOf(o); if(!q.sx[key]){ q.sx[key]=1; save(q); xp(3); }
         fb.innerHTML='<div class="pl-fb ok">✅ صح! '+(o.why?'<div style="font-size:17px;font-weight:600;margin-top:4px">'+o.why+'</div>':'')+'<button class="pl-next" id="plgo">كمّل</button></div>';
         document.getElementById('plgo').onclick=()=>{ sfx('click'); qi++; one(); scrollTo(0,0); };
-      } else { sfx('wrong'); b.classList.add('wrong'); const oix=(o.t==='tf'?k:idxs0[k]); fb.innerHTML='<div class="pl-fb no">❌ لأ، '+((o.ex&&o.ex[oix])?o.ex[oix]:'جرّب تاني')+'</div>'; setTimeout(()=>{b.classList.remove('wrong');b.style.opacity=.45;b.disabled=true;},420); }
+      } else { sfx('wrong'); b.classList.add('wrong'); const oix=(o.t==='tf'?k:idxs0[k]); fb.innerHTML='<div class="pl-fb no">❌ لأ، '+((o.ex&&o.ex[oix])?o.ex[oix]:'جرّب تاني')+'<div style="font-weight:800;margin-top:6px">جرّب اختيار تاني 👆</div></div>'; setTimeout(()=>{b.classList.remove('wrong');b.style.opacity=.45;b.disabled=true;},420); }
     });
   }
   one(); scrollTo(0,0);
