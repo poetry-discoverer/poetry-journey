@@ -207,3 +207,4 @@ How the "آداب الإنجليزية: قواعد وجرامر وشعر وأس�
 - Quiz patch rule: apply a reviewer patch only if the correct-answer index is unchanged and the correct option text overlaps the live one (old_o is not reliable). Scripts: /tmp/apply_gen.py, apply_gen3.py, apply_gen4.py.
 - Phrasal: removed the "الندرة | المجال" line from card 2 (phrasal-38..42, l2-01..20); phrasal-37 tag fixed.
 - ilq in-lesson questions inserted into skills-01..11 (flag ilq:1); step indexes shifted.
+- Lesson-complete card: «الدرس التالي ←» button (#plnextlesson) under «امتحان الدرس», follows navrow next link, hidden on last lesson (player.js, Adab only).
