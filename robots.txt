@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://poetry-discoverer.github.io/poetry-journey/sitemap.xml
