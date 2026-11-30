@@ -331,9 +331,9 @@ render();
 
 // ---- offline download for this lesson
 (function(){ if(!('caches' in window)) return; const head=document.getElementById('lhead'); if(!head) return;
-  const SITE=({'poetry-journey':'poetry-offline','learn-tefl':'tefl-offline','tefl-practical':'tefl2-offline'})[location.pathname.split('/')[1]]||'poetry-offline'
+  const SITE=({'poetry-journey':'poetry-offline','learn-tefl':'tefl-offline','tefl-practical':'tefl2-offline'})[location.pathname.split('/')[1]]||'__nosite-offline'
   const CN=SITE;
-  const urls=()=>{ const u=[location.pathname]; const pdf=M.pdf&&M.pdf[LID]; if(pdf) u.push(new URL('/poetry-journey-pdf/pdf/'+pdf,location.href).pathname);
+  const urls=()=>{ const u=[location.pathname]; const pdf=M.pdf&&M.pdf[LID]; if(pdf&&location.pathname.split('/')[1]==='poetry-journey') u.push(new URL('/poetry-journey-pdf/pdf/'+pdf,location.href).pathname);
     S.forEach(x=>{ if(x.a&&M.audio&&M.audio[x.a]&&!/^data:/.test(M.audio[x.a])) u.push(/^\//.test(M.audio[x.a])?M.audio[x.a]:new URL('../audio/'+M.audio[x.a],location.href).pathname); });
     return Array.from(new Set(u)); };
   const b=document.createElement('button'); b.className='pdf-link'; b.style.cssText='cursor:pointer;font-family:inherit;font-size:inherit;margin-inline-start:8px'; head.appendChild(b);
