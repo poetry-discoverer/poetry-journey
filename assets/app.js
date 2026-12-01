@@ -71,7 +71,7 @@ function refreshHeader(){
       st.innerHTML='<div class="wrap">'+ring+'<span class="lvn">مستوى '+lv.L+'</span><span class="lvbar" role="progressbar" aria-label="التقدم للمستوى التالي" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+lv.pct+'"><i style="width:'+lv.pct+'%"></i></span><span class="lvx">'+(s.xp||0)+' / '+lv.hi+'</span><a class="lvb" href="'+bp+'" aria-label="أوسمتي: '+nb+'">🏅 '+nb+'</a></div>'; } }
   flushToasts(); renderBadges(); a11y();
   document.querySelectorAll('[data-overall]').forEach(el=>{
-    const ids = (el.getAttribute('data-overall')||'').split(',').filter(Boolean);
+    const ov=el.getAttribute('data-overall')||''; const ids = ov==='*'?Object.keys(window.TITLES||{}):ov.split(',').filter(Boolean);
     const done = ids.filter(id=>s.done[id]).length;
     const pct = ids.length ? Math.round(done/ids.length*100) : 0;
     const bar = el.querySelector('.bar>i'); if(bar) bar.style.width = pct+'%';
