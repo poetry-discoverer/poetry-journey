@@ -1829,3 +1829,8 @@ html body main.wrap #lhead.lesson-head>.lh-att{justify-self:end}}
  #azg .azs button{width:44px!important;height:44px!important}
  .topbar .pill,.topbar button,.stats .pill{min-height:44px!important}
 }
+/* round 11d: restore 44px tap targets on topbar pills (override folded round-6) */
+@media (max-width:600px){
+ html body header.topbar .pill,html body header.topbar .stats .pill,html body header.topbar .stats #zbtn,html body header.topbar .stats #sfxp{height:auto!important;min-height:44px!important;min-width:44px!important;padding:0 12px!important;font-size:13px!important}
+ html body header.topbar .stats{height:auto!important}
+}
