@@ -1,0 +1,1 @@
+window.BANK_COUNT={"analysis": 132, "collocations": 1160, "comp": 132, "essay": 103, "grammar": 601, "history": 778, "intensive": 15, "lt": 80, "myth": 304, "phrasal": 1341, "poetry": 341, "psy": 189, "skills": 473, "verb": 1256, "abbr": 175};

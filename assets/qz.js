@@ -1,8 +1,17 @@
 (function(){
-const PAGE=document.body.dataset.page, root=document.getElementById('qz')||document.createElement('div'), BANK=window.BANK||[];
-const DAY=864e5, byId={}; BANK.forEach(b=>byId[b.id]=b);
+const PAGE=document.body.dataset.page, root=document.getElementById('qz')||document.createElement('div');
+const BANK=[], EXAMS=[], DAY=864e5, byId={};
 [window.MODTESTS,window.MODPRACT].forEach(m=>Object.keys(m||{}).forEach(k=>m[k].forEach(e=>e.items.forEach(b=>{ byId[b.id]=b; }))));
-const EXAMS=window.EXAMS||[]; EXAMS.forEach(e=>(e.items||[]).forEach(b=>{ byId[b.id]=b; }));
+const ALLTRACKS=Object.keys(window.BANK_COUNT||{});
+const LOADED={};
+function loadJS(src){ return new Promise((res,rej)=>{ const x=document.createElement('script'); x.src=src; x.onload=()=>res(); x.onerror=()=>rej(); document.head.appendChild(x); }); }
+function needBank(t){ if(LOADED['b'+t]) return Promise.resolve(); return loadJS('assets/bank-'+t+'.js').then(()=>{ LOADED['b'+t]=1; (window['BANK_'+t]||[]).forEach(b=>{ BANK.push(b); byId[b.id]=b; }); }); }
+function needExams(t){ if(LOADED['e'+t]) return Promise.resolve(); return loadJS('assets/exams-'+t+'.js').then(()=>{ LOADED['e'+t]=1; (window['EXAMS_'+t]||[]).forEach(e=>{ EXAMS.push(e); (e.items||[]).forEach(b=>{ byId[b.id]=b; }); }); }); }
+function loadingUi(msg){ el('<div class="plan-card" style="text-align:center"><div style="font-size:56px">⏳</div><h2>'+msg+'</h2><p style="color:#666">بتتجهّز الأسئلة، ثانية واحدة…</p></div>'); }
+function failUi(fn){ el('<div class="plan-card" style="text-align:center"><div style="font-size:56px">📶</div><h2>التحميل وقف</h2><p style="color:#666">اتأكد من النت واضغط حاول تاني.</p><button class="pl-next" id="qrt">حاول تاني</button></div>'); const b=document.getElementById('qrt'); if(b) b.onclick=fn; }
+function withLoad(tracks,fn){ loadingUi('جاري تحميل الأسئلة…'); Promise.all(tracks.map(needBank)).then(fn).catch(()=>failUi(()=>withLoad(tracks,fn))); }
+function withExams(track,fn){ loadingUi('جاري تحميل الامتحان…'); needExams(track).then(fn).catch(()=>failUi(()=>withExams(track,fn))); }
+function withAll(fn){ loadingUi('جاري تحميل الأسئلة…'); Promise.all(ALLTRACKS.map(needBank).concat((Object.keys(window.EXAMS_INDEX?window.EXAMS_INDEX.reduce((a,e)=>(a[e.track]=1,a),{}):{})).map(needExams))).then(fn).catch(()=>failUi(()=>withAll(fn))); }
 function S(){ const s=state(); s.sr=s.sr||{}; s.exams=s.exams||{}; return s; }
 function sv(s){ save(s); if(window.refreshHeader) refreshHeader(); }
 function addXp(n){ const s=S(); s.xp+=n; sv(s); }
@@ -65,26 +74,29 @@ function practiceList(k){ const d=due(), inP=d.filter(b=>k==='all'||b.c===k), id
 function pool(set){ return set==='all'?BANK:BANK.filter(b=>b.c===set); }
 function examHome(){ const s=S(); const sets=SITE.sets;
   let h='<div class="lesson-head"><div class="emoji"><span class="em">📝</span></div><h1>الامتحانات<span class="h1-en" dir="ltr">Exams</span></h1><p style="color:var(--ink-soft)">تدريب بتصحيح فوري وشرح لكل إجابة، أو امتحان تجريبي بوقت. نتيجتك بتتحفظ.</p></div>';
-  sets.forEach(k=>{ const n=pool(k).length, r=s.exams[k]; const en=Math.min(20,n);
+  const BC=window.BANK_COUNT||{}, totalN=Object.keys(BC).reduce((a,k)=>a+BC[k],0);
+  sets.forEach(k=>{ const n=(k==='all'?totalN:(BC[k]||0)), r=s.exams[k]; const en=Math.min(20,n);
     h+='<div class="plan-card" style="margin-bottom:14px"><h2 style="margin:0 0 6px">'+NAMES[k]+'</h2><p style="color:#666;margin:0 0 12px">'+n+' سؤال'+(r?' · آخر نتيجة '+r.last+'% · أفضل '+r.best+'%':'')+'</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pl-next" style="flex:1;min-width:140px" data-m="p" data-k="'+k+'">تدريب</button><button class="pl-next" style="flex:1;min-width:140px;background:#6a5ad6;box-shadow:0 6px 0 #5446b8" data-m="e" data-k="'+k+'">امتحان تجريبي · '+en+' سؤال · '+Math.round(en*45/60)+' دقيقة</button></div></div>'; });
   h+='<div class="plan-card" style="margin-bottom:14px;opacity:.7"><h2 style="margin:0 0 6px">الأساطير وتاريخ الشعر</h2><p style="color:#666;margin:0">أسئلتهم المستقلة بتتضاف قريباً.</p></div><p style="text-align:center"><a href="review.html" style="font-weight:900;color:#44379c">📚 المراجعة المتباعدة</a></p>';
-  if(EXAMS.length) h='<a class="pl-next" href="exams.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:16px;background:#a98bf0;box-shadow:0 6px 0 #a560d1">🧪 امتحانات الدروس والوحدات والكورسات</a>'+h;
-  el(h); root.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(b.dataset.m==='p') session(practiceList(k),'practice',r=>end(r,k)); else exam(k,pool(k)); }); }
+  if((window.EXAMS_INDEX||[]).length) h='<a class="pl-next" href="exams.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:16px;background:#a98bf0;box-shadow:0 6px 0 #a560d1">🧪 امتحانات الدروس والوحدات والكورسات</a>'+h;
+  el(h); root.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; withLoad(k==='all'?ALLTRACKS:[k],()=>{ if(b.dataset.m==='p') session(practiceList(k),'practice',r=>end(r,k)); else exam(k,pool(k)); }); }); }
 function end(r,k){ el('<div class="plan-card" style="text-align:center"><div style="font-size:56px">🎯</div><h2>خلصت التدريب: '+r.right+' من '+r.total+'</h2><p style="color:#666">الأسئلة اللي غلطت فيها بتتحط في «المراجعة» فوراً، وتقدر تراجعها دلوقتي.</p></div><a class="pl-next" href="exam.html" style="text-align:center;text-decoration:none">رجوع</a>'); }
 
 // ---- fixed exams: several models per lesson / unit / course
 const SCOPES={lesson:'امتحان درس',unit:'امتحان وحدة',course:'امتحان كورس'};
 function esc2(t){ return String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
-function examsHome(){ const s=S(); const tracks={}; EXAMS.forEach(e=>{ (tracks[e.track]=tracks[e.track]||[]).push(e); });
+function examsHome(){ const s=S(), IDX=window.EXAMS_INDEX||[]; const tracks={}; IDX.forEach(e=>{ (tracks[e.track]=tracks[e.track]||[]).push(e); });
   let h='<div class="lesson-head"><div class="emoji"><span class="em">🧪</span></div><h1>امتحانات محددة<span class="h1-en" dir="ltr">Targeted Exams</span></h1><p style="color:var(--ink-soft)">امتحانات بوقت وبأسئلة ثابتة، على مستوى الدرس أو الوحدة أو الكورس، وفي كل مستوى أكتر من نموذج. أسئلتك الغلط بتروح «المراجعة» فوراً.</p></div>';
-  if(!EXAMS.length) h+='<div class="plan-card" style="text-align:center;color:#666">الامتحانات بتتضاف قريباً.</div>';
-  Object.keys(tracks).forEach(t=>{ h+='<h2 style="margin:22px 0 10px">'+(NAMES[t]||t)+'</h2>';
+  if(!IDX.length) h+='<div class="plan-card" style="text-align:center;color:#666">الامتحانات بتتضاف قريباً.</div>';
+  Object.keys(tracks).forEach(t=>{ h+='<h2 style="margin:22px 0 10px">'+(NAMES[t]||window.EXAMS_CN&&window.EXAMS_CN[t]||t)+'</h2>';
     ['lesson','unit','course'].forEach(sc=>{ const L=tracks[t].filter(e=>e.scope===sc); if(!L.length) return;
       h+='<h3 style="margin:14px 0 8px;color:#666">'+SCOPES[sc]+'</h3>';
-      L.forEach(e=>{ const r=s.exams[e.id]; const m=e.minutes||Math.ceil(e.items.length*0.75);
-        h+='<div class="plan-card" style="margin-bottom:12px"><h3 style="margin:0 0 4px">'+esc2(e.title||e.id)+(e.model?' · نموذج '+esc2(e.model):'')+'</h3><p style="color:#666;margin:0 0 10px">'+e.items.length+' سؤال · '+m+' دقيقة · النجاح '+(e.pass_percent||60)+'%'+(r?' · آخر نتيجة '+r.last+'% · أفضل '+r.best+'%':'')+'</p><button class="pl-next" data-ex="'+esc2(e.id)+'">ابدأ</button>'+(e.pdf?' <a href="'+e.pdf+'" target="_blank" rel="noopener" style="font-weight:900;color:#44379c;margin-right:14px">📄 نسخة PDF للطباعة</a>':'')+'</div>'; }); }); });
+      L.forEach(e=>{ const r=s.exams[e.id]; const m=e.minutes||Math.ceil((e.n||0)*0.75);
+        h+='<div class="plan-card" style="margin-bottom:12px"><h3 style="margin:0 0 4px">'+esc2(e.title||e.id)+(e.model?' · نموذج '+esc2(e.model):'')+'</h3><p style="color:#666;margin:0 0 10px">'+(e.n||0)+' سؤال · '+m+' دقيقة · النجاح '+(e.pass_percent||60)+'%'+(r?' · آخر نتيجة '+r.last+'% · أفضل '+r.best+'%':'')+'</p><button class="pl-next" data-ex="'+esc2(e.id)+'">ابدأ</button>'+(e.pdf?' <a href="'+e.pdf+'" target="_blank" rel="noopener" style="font-weight:900;color:#44379c;margin-right:14px">📄 نسخة PDF للطباعة</a>':'')+'</div>'; }); }); });
   h+='<p style="text-align:center;margin-top:16px"><a href="exam.html" style="font-weight:900;color:#44379c">📝 تدريب وامتحان عشوائي</a></p>';
-  el(h); root.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>fixedExam(EXAMS.filter(e=>e.id===b.dataset.ex)[0])); try{ if(location.hash.length>1){ const hx=EXAMS.filter(e=>e.id===decodeURIComponent(location.hash.slice(1)))[0]; if(hx) fixedExam(hx); } }catch(e){} }
+  el(h);
+  function start(id){ const meta=IDX.filter(e=>e.id===id)[0]; if(!meta) return; withExams(meta.track,()=>{ const f=EXAMS.filter(e=>e.id===id)[0]; if(f) fixedExam(f); }); }
+  root.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>start(b.dataset.ex)); try{ if(location.hash.length>1){ const hx=decodeURIComponent(location.hash.slice(1)); if(IDX.filter(e=>e.id===hx)[0]) start(hx); } }catch(e){} }
 function fixedExam(e){ const n=e.items.length, secs=(e.minutes||Math.ceil(n*0.75))*60, pass=e.pass_percent||60; const Q=e.items.map(prep), ans=Q.map(p=>p.ms?[]:-1); let i=0,left=secs,tm=null;
   function fmt(t){ return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
   function show(){ const p=Q[i]; el(qHtml(p,i+1,n,'⏱ <span id="qt">'+fmt(left)+'</span>')+'<div style="display:flex;gap:10px;margin-top:14px"><button class="pl-next" id="qprev" style="background:#e4e0f2;color:#555;box-shadow:0 6px 0 #cfcfcf"'+(i?'':' disabled')+'>السابق</button>'+(i<n-1?'<button class="pl-next" id="qnx">التالي</button>':'<button class="pl-next" id="qfin">تسليم</button>')+'</div>');
@@ -165,5 +177,5 @@ function modTest(sets,key,back){ const E=sets[Math.floor(Math.random()*sets.leng
       (bad.length?'<h3 style="margin:18px 0 8px">الأسئلة اللي غلطت فيها (وبتتحط في «المراجعة»):</h3>'+bad.map(([p,sl])=>'<div class="plan-card" style="margin-bottom:12px"><div style="font-size:20px;font-weight:800;margin-bottom:8px">'+qLayers(p.b)+'</div>'+(sl.length?'':'<div style="color:#b30000;font-weight:800">من غير إجابة</div>')+optReview(p,sl)+(p.b.l?'<a href="lessons/'+p.b.l+'.html" style="font-weight:900;color:#44379c">راجع الدرس</a>':'')+'</div>').join(''):'<p style="text-align:center;font-weight:800">كل إجاباتك صح! 🌟</p>')+
       '<button class="pl-next" id="qagain">نموذج تاني</button>'+back); document.getElementById('qagain').onclick=()=>modTest(sets,key,back); }
   show(); }
-window.addEventListener('DOMContentLoaded',()=>{ if(PAGE==='exam') { if(location.search.indexOf('m=')>-1) moduleMode(); else examHome(); } else if(PAGE==='exams') examsHome(); else if(PAGE==='studied') studiedHome(); else reviewHome(); });
+window.addEventListener('DOMContentLoaded',()=>{ if(PAGE==='exam') { if(location.search.indexOf('m=')>-1) withLoad(ALLTRACKS,moduleMode); else examHome(); } else if(PAGE==='exams') examsHome(); else if(PAGE==='studied') withLoad(ALLTRACKS,studiedHome); else withAll(reviewHome); });
 })();
