@@ -151,3 +151,5 @@ html body #plrail i.c{background:#2fa56e!important;box-shadow:0 0 0 3px rgba(47,
  .lh-att{min-height:44px!important}
  .lh-mute,.pl-mute{min-width:44px!important;min-height:44px!important}
 }
+/* round 11e: 44px min for the main action buttons */
+@media (max-width:600px){.pl-next{min-height:44px!important}}
