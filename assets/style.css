@@ -301,3 +301,8 @@ html[style*="zoom"] #srq,html[style*="zoom"] .search input{font-size:.85rem}
 
 /* home button at bottom of every page (except index) */
 .homebtn{display:flex;width:min(520px,calc(100% - 16px));margin:22px auto 30px;justify-content:center;font-size:1.05rem;padding:15px 18px;text-decoration:none}
+/* round 11: 44px tap targets on the shared header */
+@media (max-width:600px){
+ .topbar .pill,.topbar button,.topbar a.pill{min-height:44px!important;min-width:44px!important}
+ .topbar input,.tpsearch input{min-height:44px!important}
+}

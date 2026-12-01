@@ -144,3 +144,10 @@ html body #plrail i,html body #plrail i.c{flex:0 0 10px!important;width:10px!imp
 html body #plrail i{background:#dbe9f3!important;box-shadow:none!important}
 html body #plrail i.d,html body #plrail i.d:nth-of-type(n){background:#4fc3a1!important}
 html body #plrail i.c{background:#2fa56e!important;box-shadow:0 0 0 3px rgba(47,165,110,.28)!important}
+/* round 11: 44px tap targets in the lesson player */
+@media (max-width:600px){
+ .pl-spds .pl-spd{min-height:44px!important;padding:10px 4px!important}
+ button.sec,.sec{min-height:44px!important;min-width:44px!important}
+ .lh-att{min-height:44px!important}
+ .lh-mute,.pl-mute{min-width:44px!important;min-height:44px!important}
+}
