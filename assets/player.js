@@ -26,7 +26,13 @@ function micInit(key){ const bar=document.getElementById('plmicbar'); if(!bar) r
     const mr=_mr; mr.onstop=()=>{ const b=new Blob(chunks,{type:mr.mimeType||'audio/webm'}); if(b.size){ _saveRec(key,b); _showAudio(b); _st('اتحفظ التسجيل على جهازك.'); } };
     mr.start(); rec.textContent='⏹ وقّف التسجيل'; rec.classList.add('on'); _st('بيسجّل…'); }; }
 const root=document.getElementById('player'); if(!root||!window.STEPS) return;
-const S=window.STEPS.filter(s=>!s.hide), LID=window.LESSON_ID, M=window.AUDIO_MANIFEST||{audio:{},pdf:{}};
+const S=(function(){ const raw=window.STEPS.filter(s=>!s.hide); const out=[]; let run=0;
+  for(let i=0;i<raw.length;i++){ const x=raw[i];
+    if(run>=12&&x.t!=='end'&&x.t!=='section'&&(i+1>=raw.length||(raw[i+1].t!=='end'&&raw[i+1].t!=='section'))){ out.push({t:'checkpoint'}); run=0; }
+    out.push(x); run=(x.t==='section')?0:run+1; }
+  const hasRW=out.some(x=>x.t==='recall'||x.t==='write'); const endi=out.findIndex(x=>x.t==='end');
+  if(!hasRW&&endi>4){ out.splice(endi,0,{t:'write',key:(window.LESSON_ID||'l')+':sum',q:'اكتب بكلماتك: إيه أهم ٣ حاجات اتعلمتهم في الدرس ده؟ (إجابتك بتتحفظ عندك، وبتقدر ترجعلها من كارت الدرس)'}); }
+  return out; })(), LID=window.LESSON_ID, M=window.AUDIO_MANIFEST||{audio:{},pdf:{}};
 function st(){ const s=state(); s.steps=s.steps||{}; s.sx=s.sx||{}; s.combo=s.combo||0; return s; }
 function sv(s){ save(s); refreshHeader(); }
 let idx=Math.min((st().steps[LID]||0),S.length-1); if(idx>=S.length-1) idx=0; // finished lessons restart
@@ -177,7 +183,7 @@ function review(){
     let h='<div class="pl-top"><div class="pl-bar"><i style="width:'+Math.round(qi/queue.length*100)+'%"></i></div><div class="pl-count" dir="ltr">'+(qi+1)+' / '+queue.length+'</div></div>';
     h+='<div class="pl-card" id="plc"><div class="big">🔁</div><h2 style="margin:0 0 6px">مراجعة الأخطاء</h2><div class="pl-hint" style="color:#666;margin-bottom:10px">الأسئلة اللي غلطت فيها، حلّها صح قبل ما تخلّص.</div><div class="pl-q">'+o.q+'</div>';
     opts.forEach((t,k)=>{ h+='<button class="pl-opt" data-k="'+k+'">'+t+'</button>'; });
-    h+='<div id="plfb"></div></div>';
+    h+='<div id="plfb" aria-live="polite"></div></div>';
     root.innerHTML=h;
     root.querySelectorAll('.pl-opt').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.k, fb=document.getElementById('plfb'); unlocked=true; ac();
@@ -245,7 +251,7 @@ function addRev(){ const cur=S[idx]; if(cur&&cur.t==='learn'){ return; } if(fals
     document.body.appendChild(o); const close=()=>{ o.remove(); }; document.getElementById('plrevx').onclick=close; o.addEventListener('click',e=>{ if(e.target===o) close(); }); }; }
 function render0(){
   stopAudio();
-  if(listen&&S[idx].t!=='learn'&&S[idx].t!=='end'){ const j=listenFind(idx); if(j>=0) idx=j; else { listen=false; idx=S.length-1; } }
+  if(listen&&S[idx].t!=='learn'&&S[idx].t!=='end'&&S[idx].t!=='checkpoint'){ const j=listenFind(idx); if(j>=0) idx=j; else { listen=false; idx=S.length-1; } }
   if(S[idx].t==='end') listen=false;
   listenI=idx;
   if(S[idx].t==='end'&&missed.length&&!reviewed){ review(); return; }
@@ -257,13 +263,15 @@ function render0(){
   if(s.t==='learn'){ h+=audioBox(s.a)+'<div class="pl-text">'+s.h+'</div>'+nxt; }
   else if(s.t==='section'){ const _t=s.h.replace(/^(<span class="em">.*?<\/span>\s*)+/,''), _r=/تذكّر واكتب/.test(s.h), _p=_t.replace(/<[^>]+>/g,'').trim(), _q=/^(الكويز|اختبر نفسك|Quiz)/i.test(_p);
     h+='<div class="big">'+(((document.querySelector('.lesson-head .emoji .em')||{}).textContent||'').trim()||'📄')+'</div><div class="pl-sec-kick">'+(_r?'تمرين قصير':(_q?'اختبار سريع':'بداية جزء جديد'))+'</div><h2>'+_t+'</h2><p class="pl-sec-sub">'+(_r?'اقفل الصفحة وفكّر: إيه أهم فكرة في الجزء اللي فات؟ اكتبها في دماغك في سطر واحد، وبعدها شوف الإجابة.':(_q?'كام سؤال سريع يتأكدوا إنك فهمت. خد وقتك.':'الجزء ده بيشرح «'+_p+'» على كروت قصيرة. امشي كارت كارت، وفي الآخر سؤال بيتأكد إنك فهمت.'))+'</p>'+nxt.replace('>التالي<','>'+(_r?'شوف الإجابة':(_q?'يلا نختبر':'يلا نبدأ'))+'<'); }
+  else if(s.t==='checkpoint'){ const doneN=S.slice(0,idx).filter(x=>x.t==='learn').length;
+    h+='<div class="big">☕</div><h2>محطة استراحة</h2><div class="pl-sec-sub">خلّصت '+doneN+' كارت شرح. خد نفس، لو حابب وقفة دقيقة وقف، وبعدين كمّل.</div>'+nxt.replace('>التالي<','>كمّل<'); }
   else if(s.t==='mc'||s.t==='tf'){
     h+='<div class="pl-q">'+s.q+'</div>';
     const P0=permOf(s); const opts=s.t==='tf'?(s.tfo||['صح ✅','غلط ❌']):(P0?P0.map(i=>s.opts[i]):s.opts);
     opts.forEach((o,k)=>{ h+='<button class="pl-opt" data-k="'+k+'">'+o+'</button>'; });
-    h+='<div id="plfb"></div>';
+    h+='<div id="plfb" aria-live="polite"></div>';
   }
-  else if(s.t==='recall'){ h+='<div class="pl-q">'+s.q+'</div><div class="pl-hint" style="color:#666;margin-bottom:10px">اكتب إجابتك بإيدك الأول، وبعدين اضغط.</div><textarea class="pl-write" id="plrw" placeholder="اكتب إجابتك هنا… بتتحفظ عندك"></textarea><button class="pl-next" id="plshow" style="background:#6a5ad6;box-shadow:0 6px 0 #5446b8">اعرض الإجابة النموذجية</button><div id="plfb"></div>'; }
+  else if(s.t==='recall'){ h+='<div class="pl-q">'+s.q+'</div><div class="pl-hint" style="color:#666;margin-bottom:10px">اكتب إجابتك بإيدك الأول، وبعدين اضغط.</div><textarea class="pl-write" id="plrw" placeholder="اكتب إجابتك هنا… بتتحفظ عندك"></textarea><button class="pl-next" id="plshow" style="background:#6a5ad6;box-shadow:0 6px 0 #5446b8">اعرض الإجابة النموذجية</button><div id="plfb" aria-live="polite"></div>'; }
   else if(s.t==='write'){ h+='<div class="pl-q">'+s.q+'</div>'+(s.a?'<div id="plmodel"></div>':'')+'<textarea class="pl-write" id="plw" placeholder="اكتب إجابتك هنا، أو اتكلم بالميكروفون… بتتحفظ عندك"></textarea>'+MICBAR+(s.a?'<button class="pl-next" id="plsub" style="background:#6a5ad6;box-shadow:0 6px 0 #5446b8">سلّم إجابتي وقارنها</button><button class="pl-btn2" id="plshowm" style="margin-top:8px">اعرض الإجابة النموذجية</button>':'')+'<div class="pl-nav"'+(s.a?' style="display:none" id="plnavw"':'')+'>'+(idx>0?'<button class="pl-back" aria-label="رجوع">→</button>':'')+'<button class="pl-next" id="plnext">التالي</button></div>'; }
   else if(s.t==='end'){
     const pdf=M.pdf&&M.pdf[LID];
