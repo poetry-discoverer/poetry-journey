@@ -1823,3 +1823,9 @@ html body main.wrap #lhead.lesson-head>.emoji,html body main.wrap #lhead.lesson-
 html body main.wrap #lhead.lesson-head>h1{grid-column:1/-1;grid-row:1}
 html body main.wrap #lhead.lesson-head>.lh-att{justify-self:end}}
 @media(max-width:430px){html body main.wrap #lhead.lesson-head>h1{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;min-width:0}}
+/* round 11b: 44px tap targets (lesson jump grid + header pills) */
+@media (max-width:600px){
+ #azg .azs{grid-template-rows:repeat(2,44px)!important;grid-auto-columns:44px!important}
+ #azg .azs button{width:44px!important;height:44px!important}
+ .topbar .pill,.topbar button,.stats .pill{min-height:44px!important}
+}
