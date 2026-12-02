@@ -1876,3 +1876,8 @@ html body .ct-ar,html body .ct-en{unicode-bidi:isolate}
 html body .ct-ar{margin-inline-end:.4em}
 html body #plmeta button.pm-r{display:flex!important;align-items:center;justify-content:center;width:100%!important;max-width:100%!important;margin-inline:0!important;box-sizing:border-box}
 html body #lhlisten{width:100%;box-sizing:border-box}
+html body a.pdf-link,html body a.pdf-link span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;max-height:none!important;height:auto!important;overflow-wrap:anywhere;line-height:1.5}
+html body a.pdf-link.course-pdf{display:flex!important;align-items:center;max-width:100%;box-sizing:border-box}
+html body .res-row .rl-t{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;max-height:none!important;white-space:normal!important}
+html body .res-row .rl-t bdi{white-space:normal!important}
+html body .res-row.res-row.res-row span.rl-t{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;max-height:none!important}
