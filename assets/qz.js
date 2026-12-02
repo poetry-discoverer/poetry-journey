@@ -124,7 +124,7 @@ function studiedMap(){ const s=S(), m={}; const sx=s.sx||{};
   Object.keys(sx).forEach(k=>{ const q=k.indexOf(':lc:'); if(q>0){ const l=k.slice(0,q), i=+k.slice(q+4); if(m[l]!==1e9) m[l]=Math.max(m[l]||0,i); } });
   return m; }
 function studiedPool(){ const m=studiedMap(); return BANK.filter(b=>{ const l=b.l||b.id.split(':')[0]; if(!(l in m)) return false; if(m[l]>=1e9) return true; const i=+b.id.split(':')[1]; return isNaN(i)||i<=m[l]; }); }
-function lessonNum(l){ const m=l.match(/(\d+)$/); return m?+m[1]:0; }
+function lessonNum(l){ const m=l.match(/(\d+)(?:-p(\d+))?$/); return m?(+m[1]+(m[2]?(+m[2])/100:0)):0; }
 function studiedHome(){ const P=studiedPool(); const m=studiedMap();
   if(!P.length){ el('<div class="plan-card" style="text-align:center"><div style="font-size:56px">📖</div><h2>لسه مذاكرتش حاجة</h2><p style="color:#666">ذاكر كام درس وارجع هنا، وهتلاقي امتحان على اللي خلصته بس.</p><a class="pl-next" href="index.html" style="display:block;text-align:center;text-decoration:none">ابدأ مذاكرة</a></div>'); return; }
   const courses={}; P.forEach(b=>{ const c=courses[b.c]=courses[b.c]||{}; (c[b.l]=c[b.l]||{t:b.lt,n:0}).n++; });
