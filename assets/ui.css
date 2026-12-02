@@ -1881,3 +1881,5 @@ html body a.pdf-link.course-pdf{display:flex!important;align-items:center;max-wi
 html body .res-row .rl-t{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;max-height:none!important;white-space:normal!important}
 html body .res-row .rl-t bdi{white-space:normal!important}
 html body .res-row.res-row.res-row span.rl-t{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;max-height:none!important}
+html body .navrow{margin-bottom:34px!important}
+html body main.wrap{padding-bottom:22px}
