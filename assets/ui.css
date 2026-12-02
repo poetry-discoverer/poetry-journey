@@ -1883,3 +1883,7 @@ html body .res-row .rl-t bdi{white-space:normal!important}
 html body .res-row.res-row.res-row span.rl-t{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;max-height:none!important}
 html body .navrow{margin-bottom:34px!important}
 html body main.wrap{padding-bottom:22px}
+
+/* audit r3: wider clearance so the card counter never touches the progress dots at tablet width */
+#plrail{width:calc(100% - 150px)!important}
+#plmeta .pm-n{background:var(--bg,#f7fafc);padding-inline-end:6px}

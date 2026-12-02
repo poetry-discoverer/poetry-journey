@@ -21,8 +21,17 @@
 <footer class="footer">دروس جديدة بتتضاف باستمرار <span class="em">💚</span></footer>
 <script src="assets/app.js"></script><script src="assets/glossary.js"></script><script>
 (function(){var G=window.GLOSSARY,L=document.getElementById("list"),Q=document.getElementById("q");function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+var CH=40,blocks=[],bi=0,obs=null,sent=null;
+function card(e){return '<div class="plan-card" style="margin-bottom:12px"><div style="font-weight:900;font-size:22px;direction:ltr;text-align:start">'+esc(e.t)+' <span style="font-size:17px;color:#777;direction:rtl;unicode-bidi:isolate">· '+e.a+'</span></div><div style="font-size:19px;line-height:1.8;margin:6px 0 10px">'+e.d+'</div>'+(e.e?'<div class="en" dir="ltr">'+e.e+'</div>':'')+'<a href="lessons/'+e.l+'.html?card='+e.k+'" style="font-weight:900;color:#44379c">📖 شوف الشرح في الدرس</a></div>'}
+function more(){if(sent){sent.remove();sent=null}var h='',n=0;while(bi<blocks.length&&n<CH){h+=blocks[bi];bi++;n++}
+L.insertAdjacentHTML('beforeend',h);
+if(bi<blocks.length){sent=document.createElement('div');sent.style.cssText='height:4px';L.appendChild(sent);
+if('IntersectionObserver' in window){if(!obs)obs=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)more()})},{rootMargin:'800px'});obs.observe(sent)}
+else{var b=document.createElement('button');b.className='pl-next';b.textContent='عرض المزيد';b.style.cssText='display:block;margin:10px auto';b.onclick=more;sent.appendChild(b)}}}
 function draw(){var q=Q.value.trim().toLowerCase(),cats=[],by={};G.filter(function(e){return!q||e.t.toLowerCase().indexOf(q)>-1||e.a.indexOf(q)>-1||e.d.indexOf(q)>-1||(e.e||'').toLowerCase().indexOf(q)>-1}).forEach(function(e){if(!by[e.c]){by[e.c]=[];cats.push(e.c)}by[e.c].push(e)});
-var h="";cats.forEach(function(c){h+='<h2 style="margin:22px 0 10px">'+c+'</h2>';by[c].sort(function(a,b){return a.t<b.t?-1:1}).forEach(function(e){h+='<div class="plan-card" style="margin-bottom:12px"><div style="font-weight:900;font-size:22px;direction:ltr;text-align:start">'+esc(e.t)+' <span style="font-size:17px;color:#777;direction:rtl;unicode-bidi:isolate">· '+e.a+'</span></div><div style="font-size:19px;line-height:1.8;margin:6px 0 10px">'+e.d+'</div>'+(e.e?'<div class="en" dir="ltr">'+e.e+'</div>':'')+'<a href="lessons/'+e.l+'.html?card='+e.k+'" style="font-weight:900;color:#44379c">📖 شوف الشرح في الدرس</a></div>'})});
-L.innerHTML=h||'<p style="text-align:center;color:#777">مفيش مصطلح بالاسم ده.</p>'}Q.oninput=draw;draw()})()</script>
+blocks=[];cats.forEach(function(c){blocks.push('<h2 style="margin:22px 0 10px">'+c+'</h2>');by[c].sort(function(a,b){return a.t<b.t?-1:1}).forEach(function(e){blocks.push(card(e))})});
+bi=0;L.innerHTML='';
+if(!blocks.length){L.innerHTML='<p style="text-align:center;color:#777">مفيش مصطلح بالاسم ده.</p>';return}
+more()}Q.oninput=draw;draw()})()</script>
 <div style="text-align:center"><a class="btn ghost homebtn" href="index.html">الرئيسية <span class="em">→</span></a></div>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script></body></html>
