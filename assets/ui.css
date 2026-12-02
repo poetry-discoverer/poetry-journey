@@ -1887,3 +1887,14 @@ html body main.wrap{padding-bottom:22px}
 /* audit r3: wider clearance so the card counter never touches the progress dots at tablet width */
 #plrail{width:calc(100% - 150px)!important}
 #plmeta .pm-n{background:var(--bg,#f7fafc);padding-inline-end:6px}
+
+/* a11y pass (Dec 2) */
+:root{--accent:#1f7d52}
+html body a.btn,html body .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.sec.cur,button.cur,.pl-seg.cur,#azg .azs button.cur{background:#1f7d52!important;border-color:#1f7d52!important;color:#fff!important}
+main bdi,main .sub bdi,html body main.wrap bdi{color:#5c5784}
+.course[data-accent="gold"] .course-h{color:#8d5f10!important}
+.card h2.ct .ct-en,h1 .h1-en{color:#5c5784!important}
+html body header.topbar .pill .tgt{color:#fff!important}
+main a[href*="progress.html"]:not(.card){min-height:44px;display:inline-flex;align-items:center;position:relative}
+main a[href*="progress.html"]:not(.card)::after{content:"";position:absolute;inset:-8px -4px}
