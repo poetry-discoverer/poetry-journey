@@ -1898,3 +1898,7 @@ main bdi,main .sub bdi,html body main.wrap bdi{color:#5c5784}
 html body header.topbar .pill .tgt{color:#fff!important}
 main a[href*="progress.html"]:not(.card){min-height:44px;display:inline-flex;align-items:center;position:relative}
 main a[href*="progress.html"]:not(.card)::after{content:"";position:absolute;inset:-8px -4px}
+
+/* header contrast (Dec 3): the latin run inside a track/lesson h1 is wrapped in <bdi> at runtime
+   and was painted in the muted grey; force it to the same white as the rest of the title (5.2:1 on the purple band) */
+.lesson-head h1 bdi,.lesson-head h1 .en,.lesson-head h1 span,.lesson-head h1 small{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}
