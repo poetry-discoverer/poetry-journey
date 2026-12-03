@@ -1902,3 +1902,6 @@ main a[href*="progress.html"]:not(.card)::after{content:"";position:absolute;ins
 /* header contrast (Dec 3): the latin run inside a track/lesson h1 is wrapped in <bdi> at runtime
    and was painted in the muted grey; force it to the same white as the rest of the title (5.2:1 on the purple band) */
 .lesson-head h1 bdi,.lesson-head h1 .en,.lesson-head h1 span,.lesson-head h1 small{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}
+/* contrast (Dec 3): group banners on the home page, white text on a darker purple, latin run in <bdi> was inheriting a dark colour */
+html body .home-grp .grp-h{background:linear-gradient(90deg,#4a3bb0,#5b4cc8)!important;color:#fff!important}
+html body .home-grp .grp-h,html body .home-grp .grp-h span,html body .home-grp .grp-h bdi,html body main.wrap .home-grp .grp-h bdi{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}
