@@ -20862,7 +20862,16 @@ window.AUDIO_MANIFEST = {
   "verb-26-058": "/poetry-journey-clips5/verb-26-058.mp3",
   "verb-26-059": "/poetry-journey-clips5/verb-26-059.mp3",
   "verb-26-060": "/poetry-journey-clips5/verb-26-060.mp3",
-  "verb-26-061": "/poetry-journey-clips5/verb-26-061.mp3"
+  "verb-26-061": "/poetry-journey-clips5/verb-26-061.mp3",
+  "verb-12-057": "/poetry-journey-clips5/verb-12-057.mp3",
+  "verb-14-059": "/poetry-journey-clips5/verb-14-059.mp3",
+  "verb-15-056": "/poetry-journey-clips5/verb-15-056.mp3",
+  "verb-15-060": "/poetry-journey-clips5/verb-15-060.mp3",
+  "verb-18-058": "/poetry-journey-clips5/verb-18-058.mp3",
+  "verb-19-057": "/poetry-journey-clips5/verb-19-057.mp3",
+  "verb-19-060": "/poetry-journey-clips5/verb-19-060.mp3",
+  "verb-22-060": "/poetry-journey-clips5/verb-22-060.mp3",
+  "verb-24-056": "/poetry-journey-clips5/verb-24-056.mp3"
  },
  "pdf": {
   "myth-m5": "myth-m5.pdf",
