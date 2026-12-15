@@ -21782,5 +21782,16 @@ window.AUDIO_MANIFEST = {
   "grammar-c2-75-p2": "grammar-c2-75-p2.pdf",
   "grammar-c2-78-p1": "grammar-c2-78-p1.pdf",
   "grammar-c2-78-p2": "grammar-c2-78-p2.pdf"
+,
+  "poetry-13-p1": "poetry-13-p1.pdf",
+  "poetry-13-p2": "poetry-13-p2.pdf",
+  "poetry-33-p1": "poetry-33-p1.pdf",
+  "poetry-33-p2": "poetry-33-p2.pdf",
+  "poetry-34-p1": "poetry-34-p1.pdf",
+  "poetry-34-p2": "poetry-34-p2.pdf",
+  "poetry-36-p1": "poetry-36-p1.pdf",
+  "poetry-36-p2": "poetry-36-p2.pdf",
+  "poetry-37-p1": "poetry-37-p1.pdf",
+  "poetry-37-p2": "poetry-37-p2.pdf"
 }
 };
