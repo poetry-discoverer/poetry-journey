@@ -21793,5 +21793,8 @@ window.AUDIO_MANIFEST = {
   "poetry-36-p2": "poetry-36-p2.pdf",
   "poetry-37-p1": "poetry-37-p1.pdf",
   "poetry-37-p2": "poetry-37-p2.pdf"
+,
+  "analysis-01-p1": "analysis-01-p1.pdf",
+  "analysis-01-p2": "analysis-01-p2.pdf"
 }
 };
