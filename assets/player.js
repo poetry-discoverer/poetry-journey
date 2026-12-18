@@ -24,7 +24,7 @@ const S=(function(){ const raw=window.STEPS.filter(s=>!s.hide); const out=[]; le
     out.push(x); run=(x.t==='section')?0:run+1; }
   const hasRW=out.some(x=>x.t==='recall'||x.t==='write'); const endi=out.findIndex(x=>x.t==='end');
   if(!hasRW&&endi>4){ out.splice(endi,0,{t:'write',key:(window.LESSON_ID||'l')+':sum',q:'اكتب بكلماتك: إيه أهم ٣ حاجات اتعلمتهم في الدرس ده؟ (إجابتك بتتحفظ عندك، وبتقدر ترجعلها من كارت الدرس)'}); }
-  return out; })(), LID=window.LESSON_ID, M=window.AUDIO_MANIFEST||{audio:{},pdf:{}};
+  return out; })(), LID=window.LESSON_ID, M=window.AUDIO_MANIFEST||{audio:{},pdf:{}}; window.__plSteps=S;
 function st(){ const s=state(); s.steps=s.steps||{}; s.sx=s.sx||{}; s.combo=s.combo||0; return s; }
 function sv(s){ save(s); refreshHeader(); }
 let idx=Math.min((st().steps[LID]||0),S.length-1); if(idx>=S.length-1) idx=0; // finished lessons restart
